@@ -1,6 +1,6 @@
 {
   "formato": 1,
-  "gerado_em": "2026-11-07T07:47:28-03:00",
+  "gerado_em": "2026-11-22T07:38:25-03:00",
   "arquivos": {
     "camadas/AC.json": {
       "versao": 202611062124,
@@ -298,6 +298,11 @@
         -5.354,
         -46.404
       ]
+    },
+    "eventos/agenda.json": {
+      "versao": 202611220738,
+      "bytes": 202760,
+      "sha256": "2616ef16bbcde484ed59b6977a49e4fec90046bc25dfd6d8fb90874180901b62"
     }
   }
 }
