@@ -1,0 +1,121 @@
+# .github/workflows/busca_mensal.yml
+#
+# A TAREFA MENSAL dos lugares da busca sem internet (busca/UF.json).
+#
+# Desde 01/12, a busca NÃO usa mais o Overpass: a tarefa baixa o arquivo do
+# Brasil inteiro da Geofabrik (OpenStreetMap, atualizado todo dia), e o
+# osmium filtra os lugares aqui mesmo, no computador do GitHub. Sem fila nem
+# servidor público sobrecarregado: os 27 estados saem de uma vez, num dia só
+# (dia 6, um dia depois da última região das camadas).
+#
+# A AGENDA ESTÁ DESLIGADA (a linha do "schedule" está comentada com #): ela
+# só é ligada depois que os 27 estados forem conferidos e que o app estiver
+# pronto para ler a pasta busca/ (card "Busca em três níveis"). Até lá, só
+# roda pelo botão "Run workflow", e só quando combinado.
+#
+# Se algum estado falhar (a trava), os que deram certo são publicados, os que
+# falharam continuam com a versão anterior, e a tarefa termina marcada como
+# falha: o GitHub manda um e-mail avisando.
+#
+# Custo: nenhum (repositório público).
+
+name: Busca mensal
+
+on:
+  # Para ligar a agenda: apague o # do começo das 2 linhas abaixo.
+  # schedule:
+  #   - cron: "17 9 6 * *"    # dia 6, 06h17 de Brasília
+  workflow_dispatch:
+    inputs:
+      estados:
+        description: "Só estes estados, separados por espaço (ex.: BA SP). Vazio = os 27."
+        required: false
+        default: ""
+      forcar:
+        description: "Gravar mesmo se a trava apontar queda grande"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# O MESMO grupo da tarefa das camadas, de propósito: as duas mexem no
+# indice.json, então uma nunca roda junto com a outra (a segunda espera).
+concurrency:
+  group: camadas
+  cancel-in-progress: false
+
+env:
+  # O arquivo do Brasil inteiro na Geofabrik (o "-latest" sempre aponta para
+  # o mais novo).
+  ARQUIVO_OSM: https://download.geofabrik.de/south-america/brazil-latest.osm.pbf
+
+jobs:
+  busca:
+    runs-on: ubuntu-latest
+    # Download, filtro e os 27 estados devem levar uns 15 a 20 min. O limite
+    # de 1 h deixa folga; passou disso, o GitHub para a tarefa e manda o
+    # e-mail de falha.
+    timeout-minutes: 60
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v6
+
+      # O osmium entra ANTES dos testes: assim os testes de integração
+      # (teste_fonte_geofabrik.py) rodam com o programa de verdade.
+      - name: Instalar o osmium
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq osmium-tool
+          osmium --version
+
+      - name: Testes dos scripts
+        run: python3 -m unittest discover -s scripts -p "teste_*.py"
+
+      # -f: erro HTTP (404, 503) faz o passo falhar, em vez de gravar a
+      # página de erro como se fosse o arquivo; -L: segue o redirecionamento
+      # do "-latest"; --retry: tenta de novo se a conexão cair.
+      - name: Baixar o arquivo do OpenStreetMap (Geofabrik)
+        run: |
+          curl -fL --retry 3 --retry-delay 30 -o "$RUNNER_TEMP/brasil.osm.pbf" "$ARQUIVO_OSM"
+          ls -lh "$RUNNER_TEMP/brasil.osm.pbf"
+
+      - name: Gerar a busca
+        id: gerar
+        continue-on-error: true
+        env:
+          ESTADOS: ${{ inputs.estados }}
+          FORCAR: ${{ inputs.forcar }}
+        run: |
+          if [ -n "$ESTADOS" ]; then ALVO="$ESTADOS"; else ALVO="--todos"; fi
+          EXTRA=""
+          if [ "$FORCAR" = "true" ]; then EXTRA="--forcar"; fi
+          echo "Rodando: $ALVO $EXTRA"
+          python3 -u scripts/gerar_busca.py $ALVO $EXTRA --pbf "$RUNNER_TEMP/brasil.osm.pbf"
+
+      # Mesma ordem da tarefa das camadas: commit só da busca, git pull
+      # --rebase (traz uma agenda ou camadas publicadas no meio) e SÓ ENTÃO
+      # o índice, montado em cima de tudo junto.
+      - name: Publicar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          HOJE=$(TZ=America/Sao_Paulo date +%d/%m/%Y)
+          # Na primeira rodada, se todos os estados falharem, a pasta nem existe.
+          if [ -d busca ]; then git add busca/; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Busca: atualização automática de $HOJE"
+          fi
+          git pull --rebase
+          python3 scripts/atualizar_indice.py
+          git add indice.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Índice: atualização automática de $HOJE"
+          fi
+          git push
+
+      - name: Avisar se algum estado falhou
+        if: steps.gerar.outcome == 'failure'
+        run: |
+          echo "::error::Algum estado falhou (veja o passo 'Gerar a busca'). Os outros foram publicados; os que falharam continuam com a versão anterior."
+          exit 1

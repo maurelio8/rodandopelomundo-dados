@@ -12,12 +12,13 @@ uma vez por dia para saber o que mudou, sem baixar tudo (contrato no doc
       "arquivos": {
         "camadas/PE.json": {"versao": 202611062000, "bytes": 812345,
                             "sha256": "…", "bbox": [-9.48, -41.36, -3.83, -32.39]},
+        "busca/PE.json": {"versao": …, "bytes": …, "sha256": "…"},
         "eventos/agenda.json": {"versao": …, "bytes": …, "sha256": "…"}
       }
     }
 
 Regras:
-  - olha TODOS os arquivos .json de camadas/ e de eventos/ (os dois
+  - olha TODOS os arquivos .json de camadas/, busca/ e eventos/ (os três
     geradores chamam este mesmo script, e um nunca apaga a linha do outro);
   - a versão (AAAAMMDDHHMM, horário de Brasília) só sobe para o arquivo
     cujo conteúdo mudou (sha256 diferente); os outros mantêm a versão, e o
@@ -46,8 +47,9 @@ from pathlib import Path
 # A versão do formato do índice (a mesma regra do formato das camadas).
 FORMATO = 1
 
-# As pastas que entram no índice.
-PASTAS = ["camadas", "eventos"]
+# As pastas que entram no índice. A busca/ (lugares da busca sem internet)
+# não ganha bbox: o app baixa todos os estados dela de qualquer jeito.
+PASTAS = ["camadas", "busca", "eventos"]
 
 # Horário de Brasília (o Brasil não tem mais horário de verão). Fuso fixo:
 # não depende da tabela de fusos do sistema.
@@ -137,7 +139,7 @@ def atualizar(raiz: Path = RAIZ, agora: datetime | None = None) -> bool:
 
     arquivos = montar_arquivos(raiz, anterior, agora)
     if not arquivos and not anterior:
-        print("indice.json: ainda não há nenhum arquivo em camadas/ ou eventos/.")
+        print("indice.json: ainda não há nenhum arquivo em camadas/, busca/ ou eventos/.")
         return False
     if arquivos == anterior:
         print("indice.json: nada mudou.")
