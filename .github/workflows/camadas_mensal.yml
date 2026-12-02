@@ -102,23 +102,32 @@ jobs:
           echo "Rodando: $ALVO $EXTRA"
           python3 scripts/gerar_camadas.py $ALVO $EXTRA
 
-      - name: Atualizar o índice
-        run: python3 scripts/atualizar_indice.py
-
-      # Só faz commit se algum arquivo mudou. O "git pull --rebase" antes do
-      # push junta com algo que você tenha subido enquanto a tarefa rodava
-      # (a agenda de eventos, por exemplo).
+      # A ordem importa por causa da AGENDA DE EVENTOS, que você publica do
+      # seu computador e que divide o indice.json com as camadas:
+      #   1. commit só das camadas (só esta tarefa mexe nelas, então o
+      #      "git pull --rebase" nunca dá conflito);
+      #   2. git pull --rebase: traz o que você subiu enquanto a tarefa
+      #      rodava (uma agenda nova, por exemplo);
+      #   3. SÓ AGORA o índice, montado em cima de tudo junto: a linha da
+      #      agenda que chegou fica, e as das camadas sobem de versão.
+      # Antes, o índice era montado antes do pull, e uma agenda publicada no
+      # meio da rodada daria conflito no indice.json e derrubaria a tarefa.
+      # Só faz commit do que mudou; sem nada novo, o push não envia nada.
       - name: Publicar
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add camadas/ indice.json
-          if git diff --cached --quiet; then
-            echo "Nada mudou: nada para publicar."
-            exit 0
+          HOJE=$(TZ=America/Sao_Paulo date +%d/%m/%Y)
+          git add camadas/
+          if ! git diff --cached --quiet; then
+            git commit -m "Camadas: atualização automática de $HOJE"
           fi
-          git commit -m "Camadas: atualização automática de $(TZ=America/Sao_Paulo date +%d/%m/%Y)"
           git pull --rebase
+          python3 scripts/atualizar_indice.py
+          git add indice.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Índice: atualização automática de $HOJE"
+          fi
           git push
 
       - name: Avisar se algum estado falhou
