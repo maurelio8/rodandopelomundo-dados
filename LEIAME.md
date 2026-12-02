@@ -160,9 +160,22 @@ atualização seguinte.
 A busca: uma vez por mês, automaticamente, os 27 estados no dia 6
 (`.github/workflows/busca_mensal.yml`), a partir do arquivo diário do
 OpenStreetMap distribuído pela [Geofabrik](https://download.geofabrik.de),
-filtrado com o [osmium](https://osmcode.org/osmium-tool/). Vale a mesma
-regra: um povoado, uma praia ou uma cachoeira faltando se corrige no
-OpenStreetMap.
+filtrado com o [osmium](https://osmcode.org/osmium-tool/). Se a Geofabrik
+recusar a conexão do GitHub no dia 6, a tarefa tenta de novo no dia 7, em
+outra máquina. Se as duas falharem, a busca pode ser gerada num computador
+com o osmium instalado e publicada à mão:
+
+```bash
+curl -fL -C - -o ~/osm/brazil-latest.osm.pbf https://download.geofabrik.de/south-america/brazil-latest.osm.pbf
+python3 scripts/gerar_busca.py --todos --pbf ~/osm/brazil-latest.osm.pbf
+python3 scripts/atualizar_indice.py
+git add busca/ indice.json && git commit -m "Busca: atualização manual" && git push
+```
+
+Vale a mesma regra: um povoado, uma praia ou uma cachoeira faltando se
+corrige no OpenStreetMap. Uma sede de município desenhada duas vezes (um
+ponto e o contorno, ou dois pontos) aparece só uma vez: fica o ponto mais
+antigo, e a tela da geração lista os descartados para correção.
 
 A agenda: sempre que houver novidade, gerada no computador do RPM (o script
 fica no repositório do app) e publicada aqui.

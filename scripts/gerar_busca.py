@@ -705,7 +705,20 @@ def marcar_municipios(por_grupo: dict[str, list[dict]], municipios: list[dict]) 
     return sem_municipio
 
 
-def separar_sedes(por_grupo: dict[str, list[dict]]) -> None:
+def prioridade_de_sede(item: dict) -> tuple[int, int]:
+    """Quando há mais de um candidato a sede no mesmo município, qual fica.
+
+    Primeiro o PONTO (n), depois a área (w), por último o conjunto (r): o
+    conjunto com place=* costuma ser o contorno do município inteiro, e o
+    centro dele cai no meio do território, longe da cidade (Passa Sete/RS,
+    Rafard/SP: 4 a 9 km). Entre dois do mesmo tipo, o de número menor, que
+    é o mais antigo no OpenStreetMap (Cacoal/RO: o ponto original está na
+    cidade; o mais novo, a 37 km, é um erro de mapeamento)."""
+    tipo = {"n": 0, "w": 1, "r": 2}.get(item["id"][0], 3)
+    return (tipo, int(item["id"][1:]))
+
+
+def separar_sedes(por_grupo: dict[str, list[dict]]) -> list[str]:
     """Acerta os grupos cidades e distritos pelo IBGE: CIDADE é o lugar
     (city, town ou village) cujo nome é o do município onde ele está, ou
     seja, a sede. O resto vai para distritos.
@@ -713,16 +726,34 @@ def separar_sedes(por_grupo: dict[str, list[dict]]) -> None:
     Exemplos do PE: Porto de Galinhas (town no OpenStreetMap, distrito de
     Ipojuca) vira distrito; uma sede pequena marcada como village vira
     cidade. Nome escrito diferente do IBGE (sem acento, "do" no lugar de
-    "de") não casa, e a sede fica em distritos: o resumo da tela mostra
-    quantas sedes foram achadas."""
-    cidades, distritos = [], []
+    "de") não casa, e a sede fica para o completar_sedes.
+
+    UMA sede por município: se houver mais de um candidato, fica o da
+    prioridade_de_sede, e os outros são DESCARTADOS (não viram distrito,
+    porque são a mesma cidade desenhada de novo, num lugar pior). Devolve a
+    lista dos descartados para a tela, com a distância até a sede que
+    ficou, para quem quiser corrigir no OpenStreetMap."""
+    candidatos: dict[str, list[dict]] = {}
+    distritos = []
     for item in por_grupo["cidades"] + por_grupo["distritos"]:
         municipio = item.get("municipio")
         if municipio and nome_normalizado(item["nome"]) == nome_normalizado(municipio):
-            cidades.append(item)
+            candidatos.setdefault(municipio, []).append(item)
         else:
             distritos.append(item)
+
+    cidades, descartados = [], []
+    for municipio, itens in candidatos.items():
+        itens.sort(key=prioridade_de_sede)
+        sede = itens[0]
+        cidades.append(sede)
+        for outro in itens[1:]:
+            km = distancia_km(sede["lat"], sede["lon"], outro["lat"], outro["lon"])
+            km_texto = f"{km:.1f}".replace(".", ",")
+            descartados.append(f"{municipio} ({outro['id']}, a {km_texto} km "
+                               f"da sede {sede['id']})")
     por_grupo["cidades"], por_grupo["distritos"] = cidades, distritos
+    return descartados
 
 
 def semelhanca(a: str, b: str) -> float:
@@ -826,7 +857,7 @@ def arrumar(
       2. marca o município de cada lugar (IBGE). Com marcar=False, pula: os
          lugares já chegam com o "municipio" (o caminho da Geofabrik marca
          o Brasil inteiro de uma vez, para separar os estados);
-      3. acerta cidades × distritos pelas sedes;
+      3. acerta cidades × distritos pelas sedes (uma por município);
       4. cria a cidade dos municípios sem sede achada pelo nome;
       5. tira os repetidos de cada grupo;
       6. nas cidades, apaga o "municipio" (é o próprio nome: economiza bytes);
@@ -837,7 +868,7 @@ def arrumar(
     ficaram sem município e as listas do completar_sedes."""
     por_grupo = separar_por_grupo(lugares)
     sem_municipio = marcar_municipios(por_grupo, municipios) if marcar else 0
-    separar_sedes(por_grupo)
+    repetidas = separar_sedes(por_grupo)
     sedes_pelo_nome = len({nome_normalizado(c["nome"]) for c in por_grupo["cidades"]})
     completadas = completar_sedes(por_grupo, municipios)
     por_grupo = {
@@ -851,6 +882,7 @@ def arrumar(
         "sedes": sedes_pelo_nome,
         "sem_municipio": sem_municipio,
         **completadas,  # pelo_nome, pelo_maior e sem_sede
+        "sedes_repetidas": repetidas,
     }
     return {g: sorted(itens, key=gc.chave_ordem) for g, itens in por_grupo.items()}, resumo
 
@@ -1017,6 +1049,8 @@ def conferir_e_gravar(
         print(f"   + sede pelo nome parecido: {texto}", flush=True)
     for texto in resumo.get("pelo_maior", []):
         print(f"   + sede no lugar mais populoso: {texto}", flush=True)
+    for texto in resumo.get("sedes_repetidas", []):
+        print(f"   - sede repetida descartada: {texto}", flush=True)
     if resumo.get("sem_sede"):
         print(f"   ! sem sede (nenhum distrito com população): "
               f"{', '.join(resumo['sem_sede'])}", flush=True)

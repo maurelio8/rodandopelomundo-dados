@@ -432,6 +432,46 @@ class TesteCompletarSedes(unittest.TestCase):
         self.assertLess(gb.semelhanca("São Caitano", "Tapiraim"), gb.SEMELHANCA_MINIMA)
 
 
+class TesteSedeRepetida(unittest.TestCase):
+    """Os casos reais da rodada dos 27 (01/12): a mesma sede desenhada duas
+    vezes dentro do município."""
+
+    def lugar(self, id_, lat, lon, nome="São Caitano"):
+        return {"_grupo": "cidades", "id": id_, "lat": lat, "lon": lon, "nome": nome}
+
+    def arrumar(self, *lugares):
+        return gb.arrumar(list(lugares), municipios(SAO_CAITANO))
+
+    def test_ponto_ganha_do_contorno(self):
+        # Passa Sete/RS, Rafard/SP: o conjunto (r) é o contorno do município,
+        # com o centro longe da cidade; fica o ponto (n), mesmo com número maior.
+        por_grupo, resumo = self.arrumar(self.lugar("r242319", -8.36, -36.12),
+                                         self.lugar("n415523755", -8.33, -36.13))
+        self.assertEqual([c["id"] for c in por_grupo["cidades"]], ["n415523755"])
+        # O descartado não vira distrito.
+        self.assertEqual(por_grupo["distritos"], [])
+        self.assertEqual(len(resumo["sedes_repetidas"]), 1)
+        self.assertIn("São Caitano (r242319, a ", resumo["sedes_repetidas"][0])
+        self.assertIn("km da sede n415523755)", resumo["sedes_repetidas"][0])
+
+    def test_entre_dois_pontos_fica_o_mais_antigo(self):
+        # Cacoal/RO: dois pontos; o de número menor é o original.
+        por_grupo, resumo = self.arrumar(self.lugar("n4544910356", -8.26, -36.06),
+                                         self.lugar("n318863255", -8.33, -36.13))
+        self.assertEqual([c["id"] for c in por_grupo["cidades"]], ["n318863255"])
+        self.assertIn("n4544910356", resumo["sedes_repetidas"][0])
+
+    def test_sede_unica_sem_aviso(self):
+        por_grupo, resumo = self.arrumar(self.lugar("n1", -8.33, -36.13))
+        self.assertEqual([c["id"] for c in por_grupo["cidades"]], ["n1"])
+        self.assertEqual(resumo["sedes_repetidas"], [])
+
+    def test_prioridade(self):
+        ordem = sorted([{"id": "r5"}, {"id": "w9"}, {"id": "n70"}, {"id": "n8"}],
+                       key=gb.prioridade_de_sede)
+        self.assertEqual([i["id"] for i in ordem], ["n8", "n70", "w9", "r5"])
+
+
 class TesteIndiceMunicipios(unittest.TestCase):
 
     def test_dentro_fora_e_beira(self):
