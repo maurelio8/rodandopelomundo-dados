@@ -652,6 +652,7 @@
 {"id":"n13945577083","lat":-22.34841,"lon":-41.94388,"nome":"Acampamento Edson Bezerra","municipio":"Macaé"},
 {"id":"n13963128431","lat":-21.31486,"lon":-41.03001,"nome":"Batelão","municipio":"São Francisco de Itabapoana"},
 {"id":"n13968915624","lat":-21.52073,"lon":-41.38649,"nome":"Santos","municipio":"Cardoso Moreira"},
+{"id":"n14455378010","lat":-21.20355,"lon":-41.69887,"nome":"Bom Jardim","municipio":"Bom Jesus do Itabapoana"},
 {"id":"w911511703","lat":-22.39305,"lon":-42.17125,"nome":"Serro Frio","municipio":"Macaé"},
 {"id":"w1105804335","lat":-22.85565,"lon":-43.24696,"nome":"Vila Eldorado","municipio":"Rio de Janeiro"},
 {"id":"w1243338212","lat":-22.95623,"lon":-43.40824,"nome":"Centro de Produção de Realities","municipio":"Rio de Janeiro"},
@@ -3481,7 +3482,6 @@
 {"id":"n14379111658","lat":-22.71023,"lon":-42.62564,"nome":"Escadaria do Hospital","municipio":"Rio Bonito"},
 {"id":"n14379111659","lat":-22.71045,"lon":-42.62515,"nome":"Subida do Hospital","municipio":"Rio Bonito"},
 {"id":"n14389220977","lat":-22.83237,"lon":-43.36768,"nome":"Bairro 13 (B13)","municipio":"Rio de Janeiro"},
-{"id":"n14437833449","lat":-22.29073,"lon":-42.52996,"nome":"Cordoeira","municipio":"Nova Friburgo"},
 {"id":"r4141953","lat":-21.73588,"lon":-41.13055,"nome":"Amparo do Taí","municipio":"São João da Barra"},
 {"id":"r4141962","lat":-21.73561,"lon":-41.18426,"nome":"Barcelos","municipio":"São João da Barra"},
 {"id":"r4141963","lat":-21.8984,"lon":-40.99217,"nome":"Barra do Açu","municipio":"São João da Barra"},
@@ -3624,7 +3624,8 @@
 {"id":"w1531018530","lat":-21.33252,"lon":-41.38189,"nome":"Pedra Lisa","municipio":"Campos dos Goytacazes"},
 {"id":"w1559867704","lat":-22.33699,"lon":-41.7829,"nome":"Águas Maravilhosas","municipio":"Macaé"},
 {"id":"w1567473113","lat":-22.15721,"lon":-41.61838,"nome":"Loteamento Brisa Campestre","municipio":"Carapebus"},
-{"id":"w1586405592","lat":-21.98943,"lon":-41.50593,"nome":"Parque Souza Valle","municipio":"Campos dos Goytacazes"}
+{"id":"w1586405592","lat":-21.98943,"lon":-41.50593,"nome":"Parque Souza Valle","municipio":"Campos dos Goytacazes"},
+{"id":"w1587639997","lat":-22.2899,"lon":-42.52793,"nome":"Cordoeira","municipio":"Nova Friburgo"}
 ],
 "praias":[
 {"id":"n416657124","lat":-23.13698,"lon":-44.28262,"nome":"Sítio Forte","municipio":"Angra dos Reis"},

@@ -397,8 +397,7 @@
 {"id":"n5369249191","lat":-22.55206,"lon":-52.03637,"nome":"Jardim Olinda","pop":1343},
 {"id":"n5437464576","lat":-25.96513,"lon":-52.81492,"nome":"Itapejara d'Oeste","pop":12344},
 {"id":"n5938063020","lat":-26.22394,"lon":-52.03145,"nome":"Coronel Domingos Soares","pop":5649},
-{"id":"n6777711835","lat":-25.44233,"lon":-49.06045,"nome":"Piraquara","pop":118730},
-{"id":"w1093022359","lat":-24.23905,"lon":-49.74746,"nome":"Jaguariaíva"}
+{"id":"n6777711835","lat":-25.44233,"lon":-49.06045,"nome":"Piraquara","pop":118730}
 ],
 "distritos":[
 {"id":"n277425410","lat":-25.57478,"lon":-48.36148,"nome":"Pontal do Sul","municipio":"Pontal do Paraná"},
@@ -5012,7 +5011,7 @@
 {"id":"w1132213389","lat":-24.57926,"lon":-53.98013,"nome":"Residencial Bem Viver I","municipio":"Quatro Pontes"},
 {"id":"w1132213390","lat":-24.57892,"lon":-53.98015,"nome":"Residencial Bem Viver II","municipio":"Quatro Pontes"},
 {"id":"w1201216741","lat":-24.26283,"lon":-53.84722,"nome":"Céu Azul","municipio":"Palotina"},
-{"id":"w1207295526","lat":-23.31052,"lon":-51.36719,"nome":"Centro Histórico","municipio":"Rolândia"},
+{"id":"w1207295526","lat":-23.31052,"lon":-51.36717,"nome":"Centro Histórico","municipio":"Rolândia"},
 {"id":"w1210282942","lat":-24.57425,"lon":-53.97124,"nome":"Loteamento Bokorni","municipio":"Quatro Pontes"},
 {"id":"w1237028254","lat":-23.24265,"lon":-51.15176,"nome":"Terra Nova","municipio":"Londrina"},
 {"id":"w1250593946","lat":-25.7695,"lon":-49.71782,"nome":"Centro Histórico","municipio":"Lapa"},
@@ -5055,7 +5054,7 @@
 {"id":"w1525561975","lat":-23.29871,"lon":-51.36203,"nome":"Jardim Cidade Verde","municipio":"Rolândia"},
 {"id":"w1526497541","lat":-23.32144,"lon":-51.36603,"nome":"Jardim Santa Mônica","municipio":"Rolândia"},
 {"id":"w1527931679","lat":-23.32746,"lon":-51.38656,"nome":"Conjunto Habitacional Padre Ângelo Grezlak","municipio":"Rolândia"},
-{"id":"w1527931680","lat":-23.33281,"lon":-51.38519,"nome":"Conjunto Habitacional San Fernando","municipio":"Rolândia"},
+{"id":"w1527931680","lat":-23.33282,"lon":-51.38519,"nome":"Conjunto Habitacional San Fernando","municipio":"Rolândia"},
 {"id":"w1527931681","lat":-23.32771,"lon":-51.38278,"nome":"Jardim Primavera","municipio":"Rolândia"},
 {"id":"w1528761724","lat":-23.32731,"lon":-51.38044,"nome":"Jardim Ouro Verde","municipio":"Rolândia"},
 {"id":"w1530402163","lat":-23.2955,"lon":-51.39558,"nome":"Jardim Cidade Nova II","municipio":"Rolândia"},
