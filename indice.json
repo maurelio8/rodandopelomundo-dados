@@ -1,6 +1,6 @@
 {
   "formato": 1,
-  "gerado_em": "2026-12-01T23:14:41-03:00",
+  "gerado_em": "2026-12-06T15:00:43-03:00",
   "arquivos": {
     "camadas/AC.json": {
       "versao": 202611062124,
@@ -305,14 +305,14 @@
       "sha256": "b61d160072105177d4bf539bf23531bcb037092f86e694de8531a36fca701fde"
     },
     "busca/AL.json": {
-      "versao": 202612012314,
-      "bytes": 97688,
-      "sha256": "a8e3888577d31dac909718891c319883460178011e13e8658dbce2cfe248f07c"
+      "versao": 202612061500,
+      "bytes": 100009,
+      "sha256": "0a968fb4e9acf36b916f38f738849638e925c284b5c29bae1aa03f5709397303"
     },
     "busca/AM.json": {
-      "versao": 202612012314,
-      "bytes": 567073,
-      "sha256": "072f7c27130aa75a2333b35550ebf068d8f573ad5c0ee085da0ed7373241fc75"
+      "versao": 202612061500,
+      "bytes": 568543,
+      "sha256": "288c70d88ecc0e3bc35a9f2256cb658a5142632f3e45ce59c2f9c467f9e38e04"
     },
     "busca/AP.json": {
       "versao": 202612012314,
@@ -320,14 +320,14 @@
       "sha256": "46606cb2b4ae071b65d2207c6a3630eaedf88735b7f99cd18e68cf07e77bdd13"
     },
     "busca/BA.json": {
-      "versao": 202612012314,
-      "bytes": 2785018,
-      "sha256": "74da0ff9a6c5f205436ce61113328ea010e2c7fc6b2bda94d37dac65782bb0fa"
+      "versao": 202612061500,
+      "bytes": 2785143,
+      "sha256": "49865e3bb095701628c4335bcbdec9564bdc42444460da544abb5fee777e2fb2"
     },
     "busca/CE.json": {
-      "versao": 202612012314,
-      "bytes": 598332,
-      "sha256": "f8beb6768f12533bdfc6a186ce447e8d85c2118674bb85321ce606ae5483c9be"
+      "versao": 202612061500,
+      "bytes": 604935,
+      "sha256": "8c4009e81b0c7a03601caa6fc7b6e2e98c8797bb98840aa1bdd9f5917d444cf0"
     },
     "busca/DF.json": {
       "versao": 202612012314,
@@ -335,34 +335,34 @@
       "sha256": "73de424f3156133c77cbba08e7ad3bbd30c2b4febf1c626ec34e76a9216c0999"
     },
     "busca/ES.json": {
-      "versao": 202612012314,
-      "bytes": 521559,
-      "sha256": "568350da99339c23b4e1820540a5ff97f68c45c65f67556d0f8331350c2d48d1"
+      "versao": 202612061500,
+      "bytes": 521561,
+      "sha256": "9d115b1a5be3bec2dcc8e13273e99fe77fcedaef50fefd0c4af9671f1a79fbcf"
     },
     "busca/GO.json": {
-      "versao": 202612012314,
-      "bytes": 438388,
-      "sha256": "875f7992b6e79b334b479741d56975461f62e61423190eb46e2ab8a07a3a86e3"
+      "versao": 202612061500,
+      "bytes": 438508,
+      "sha256": "77a697586adde8a1537a721763aabfdfa67584d682e7448a401d771ded9d8542"
     },
     "busca/MA.json": {
-      "versao": 202612012314,
-      "bytes": 622002,
-      "sha256": "9ad528519c58aea15493c473870d1361d0194b19af398a5cc9bd62e643030de0"
+      "versao": 202612061500,
+      "bytes": 626943,
+      "sha256": "b347dcce2c6767e9bfd920a32266c36c34786132f5a27fc9339e9a3f8b64a534"
     },
     "busca/MG.json": {
-      "versao": 202612012314,
-      "bytes": 1793050,
-      "sha256": "4714f4ddefd92140de837f2343e796ea33c22dd656f6c775c4a78085908316a9"
+      "versao": 202612061500,
+      "bytes": 1796418,
+      "sha256": "24b46ac4e6c9138401d42ad32e5870f8605558165097966386d267790ed72207"
     },
     "busca/MS.json": {
-      "versao": 202612012314,
-      "bytes": 237899,
-      "sha256": "114e4d638a285d63361d70cefc4c60f468041cb45405f8da508b1af18ae507f4"
+      "versao": 202612061500,
+      "bytes": 239671,
+      "sha256": "a410e2e07417c6bfd01ae0917bc832433d7b6b58183ff66b63fc64b0404bcc37"
     },
     "busca/MT.json": {
-      "versao": 202612012314,
-      "bytes": 330745,
-      "sha256": "273e214829efb4672239bc1166e4f9146ded0e84d42e59dd5d689d8d78e0ca43"
+      "versao": 202612061500,
+      "bytes": 331792,
+      "sha256": "e08007c770f8a431cd7e920bf52607a66f5631a28da8a600a4eb7e7e6e50fa90"
     },
     "busca/PA.json": {
       "versao": 202612012314,
@@ -375,24 +375,24 @@
       "sha256": "ec58d7efd956ddc741b62ed2871f60130b6a10f6b6d4931c2e102436c9b759c2"
     },
     "busca/PE.json": {
-      "versao": 202612012314,
-      "bytes": 442830,
-      "sha256": "89317d9dd35a846c532715b64607fbf51c8ca4c44ebeeb4953d6ec9883baceee"
+      "versao": 202612061500,
+      "bytes": 454209,
+      "sha256": "247b6234e607c5f2bc9f82704433ea26484b2754f3e430a68028c9d266346b97"
     },
     "busca/PI.json": {
-      "versao": 202612012314,
-      "bytes": 803539,
-      "sha256": "aef7e182ea6a2dcf215cc870e5fef4c062c41fb08a257ce3cf0209b0254fd127"
+      "versao": 202612061500,
+      "bytes": 803633,
+      "sha256": "7a575d4518dcdf6f3ccf9109af6b5e34ea6624af0119f94a6f353b4528e6e60d"
     },
     "busca/PR.json": {
-      "versao": 202612012314,
-      "bytes": 628751,
-      "sha256": "f8eb1c555d2bca455601fc3350822c3bf07f9f21fc679823336d58727188f5f3"
+      "versao": 202612061500,
+      "bytes": 628675,
+      "sha256": "578507947238f63fce94e6b99adeaa5f73b0777ac338466ceafbee0f16480c78"
     },
     "busca/RJ.json": {
-      "versao": 202612012314,
-      "bytes": 493286,
-      "sha256": "ebbf7b4431537a02005d06e7b974938bddc80221419a65d395f7c9670d8f37d8"
+      "versao": 202612061500,
+      "bytes": 493397,
+      "sha256": "32ace07e237a534b19d38dfea5d511971ee74c0ec51d33cda944c374bee0e432"
     },
     "busca/RN.json": {
       "versao": 202612012314,
@@ -400,9 +400,9 @@
       "sha256": "56f91648435b6d17303bdc49d88f84184b0706fa5df238a4291475f8d43f95ad"
     },
     "busca/RO.json": {
-      "versao": 202612012314,
-      "bytes": 82569,
-      "sha256": "2e1e28dbfb4807d9297821a8938a23b1283d89180aa642bb3640e00e833abcd9"
+      "versao": 202612061500,
+      "bytes": 82487,
+      "sha256": "c971f1ae79cab3d909c7de0db1f412763a17e21a1e95c1f89469d8b1fa349d41"
     },
     "busca/RR.json": {
       "versao": 202612012314,
@@ -410,14 +410,14 @@
       "sha256": "286373d7fee6945d12ad3537f5505cc8d4af7ea62284a49a7a044e37dc71a824"
     },
     "busca/RS.json": {
-      "versao": 202612012314,
-      "bytes": 1346945,
-      "sha256": "b971f60cd3604bc983b953353d3f7514f859dbec4601bca1729f5b8dc7685de3"
+      "versao": 202612061500,
+      "bytes": 1348934,
+      "sha256": "a5a53c8d9e763e3b55c545f4409c254869c155b7ebc1328f2a481d5098920e0f"
     },
     "busca/SC.json": {
-      "versao": 202612012314,
-      "bytes": 991938,
-      "sha256": "5bfaa471cd9e52740d221827708bd4f004f1efefd0f6f8bf4fefb4daebbfa461"
+      "versao": 202612061500,
+      "bytes": 990999,
+      "sha256": "c26cb9ffa17b7056cfec450d6ac441198e33cc66fc05009454b23d79b2e7bfc5"
     },
     "busca/SE.json": {
       "versao": 202612012314,
@@ -425,14 +425,14 @@
       "sha256": "ac9d61c0ca7be2f9e5d802024d0c36dc400aacda9a1fddb8badb4e78e9d64842"
     },
     "busca/SP.json": {
-      "versao": 202612012314,
-      "bytes": 2247338,
-      "sha256": "9c48820290281c12f3fa3b51b2fc814105195837eb9ba739970fd4e5879f57a6"
+      "versao": 202612061500,
+      "bytes": 2247343,
+      "sha256": "ecdc0fa78939b9c8b6bdce46ca853a8199023c77a457e63d5c4bbf7f6672d4cb"
     },
     "busca/TO.json": {
-      "versao": 202612012314,
-      "bytes": 154564,
-      "sha256": "dff53a641183cd62b0bfdb3351d6ebcd320d53e7c7131338f336d9558a24239f"
+      "versao": 202612061500,
+      "bytes": 154550,
+      "sha256": "a7f1b5468baa5b2b66bcdf90c17bf6c0254f0d1483bb513fe672e00799100b65"
     },
     "eventos/agenda.json": {
       "versao": 202611262301,
