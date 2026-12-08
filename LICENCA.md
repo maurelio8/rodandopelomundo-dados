@@ -22,12 +22,15 @@ também fique sob a ODbL. Detalhes do crédito:
 
 O jeito de extrair os dados é público: `scripts/gerar_camadas.py`,
 `scripts/gerar_busca.py` e `scripts/fonte_geofabrik.py`. Os lugares da
-`busca/` são lidos do extrato diário do OpenStreetMap distribuído pela
-Geofabrik (<https://download.geofabrik.de>), sob a mesma licença.
+`camadas/` e da `busca/` são lidos do extrato diário do OpenStreetMap
+distribuído pela Geofabrik (<https://download.geofabrik.de>), sob a mesma
+licença.
 
-O município de cada lugar da `busca/` vem da malha municipal do **IBGE**
-(Instituto Brasileiro de Geografia e Estatística), pela API pública
-<https://servicodados.ibge.gov.br>. Fonte: IBGE. Quando a sede de um
+O município de cada lugar da `busca/`, e o estado de cada ponto da
+`camadas/`, vêm da malha municipal do **IBGE** (Instituto Brasileiro de
+Geografia e Estatística), pela API pública
+<https://servicodados.ibge.gov.br>. Fonte: IBGE. O que é do Brasil e o que é
+de país vizinho sai do contorno do Brasil no próprio OpenStreetMap. Quando a sede de um
 município está no OpenStreetMap com outro nome, a cidade leva o nome oficial
 do IBGE.
 

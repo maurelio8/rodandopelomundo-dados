@@ -23,8 +23,9 @@ DUAS FONTES para os mesmos lugares (o resto do caminho é igual):
 
   - o arquivo .osm.pbf da Geofabrik, com --pbf (o caminho principal desde
     01/12): o osmium filtra o arquivo no próprio computador, sem fila nem
-    servidor público, e o IBGE diz de qual estado é cada ponto. Ver
-    fonte_geofabrik.py;
+    servidor público, e o IBGE diz de qual estado é cada ponto (desde 08/12,
+    o contorno do Brasil, do mesmo arquivo, tira o lado de lá da
+    fronteira). Ver fonte_geofabrik.py;
   - o servidor público Overpass, sem --pbf: seis consultas por estado. Na
     rodada real de PE (01/12), 5 das 6 bateram em 502/504 antes de
     responder, e o estado levou 22,8 min. Fica como reserva.
@@ -647,13 +648,20 @@ class IndiceMunicipios:
         Se não cair em nenhum (uma praia desenhada um pouco dentro do mar, já
         que o contorno é simplificado; uma ilhota), fica com o município cuja
         borda está mais perto, até MAX_KM_FORA. Mais longe que isso: None.
+        Ver localizar, que diz também qual dos dois casos foi."""
+        return self.localizar(lat, lon)[0]
+
+    def localizar(self, lat: float, lon: float) -> tuple[dict | None, bool]:
+        """O município do ponto e se ele está DENTRO do contorno (True) ou só
+        PERTO dele (False: o mais perto, até MAX_KM_FORA). Mais longe que
+        isso: (None, False).
 
         A borda mais perto só é procurada nos municípios a até 0,2° (uns
         22 km) do ponto, e só nos vértices do contorno de fora: com o
         contorno intermediário do IBGE, o erro é pequeno perto dos 15 km."""
         for m in self._vizinhos(lat, lon, 0.0):
             if ponto_no_municipio(lon, lat, m):
-                return m
+                return m, True
 
         melhor, menor = None, MAX_KM_FORA
         folga = 0.2
@@ -667,7 +675,35 @@ class IndiceMunicipios:
                     d = distancia_km(lat, lon, v_lat, v_lon)
                     if d < menor:
                         melhor, menor = m, d
-        return melhor
+        return melhor, False
+
+
+def municipio_no_brasil(indice: IndiceMunicipios, lat: float, lon: float,
+                        brasil) -> tuple[dict | None, str]:
+    """O município de um ponto do arquivo da Geofabrik, tirando o que é de
+    país vizinho. Usado pelas camadas e pela busca (decisão de 08/12).
+
+    Devolve (município, situação):
+      - (m, "dentro"): dentro do contorno de um município do IBGE;
+      - (m, "perto"): fora dos contornos, até 15 km de um município, e dentro
+        do contorno do Brasil no OpenStreetMap ([brasil]: o mar territorial,
+        uma ilhota, um píer, uma praia na beira do mar);
+      - (None, "vizinho"): até 15 km de um município, mas fora do Brasil (o
+        lado de lá da fronteira, como Rivera ou Pedro Juan Caballero). Sem o
+        contorno do Brasil ([brasil] None), todo ponto "perto" vira
+        "vizinho": na dúvida, fica de fora;
+      - (None, "fora"): mais de 15 km de qualquer município.
+
+    [brasil] é um fonte_geofabrik.Contorno (qualquer coisa com contem(lat,
+    lon) serve, como nos testes)."""
+    municipio, dentro = indice.localizar(lat, lon)
+    if municipio is None:
+        return None, "fora"
+    if dentro:
+        return municipio, "dentro"
+    if brasil is not None and brasil.contem(lat, lon):
+        return municipio, "perto"
+    return None, "vizinho"
 
 
 # ---------------------------------------------------------------------------
@@ -1094,6 +1130,7 @@ def gerar_pelo_pbf(
     forcar: bool = False,
     baixar_ibge: Callable[[str], list[dict]] = baixar_municipios,
     extrair: Callable[[Path, list[str]], list[dict]] | None = None,
+    contorno: Callable[[Path], object] | None = None,
 ) -> tuple[list[str], int]:
     """Gera os estados pedidos a partir de UM arquivo .osm.pbf da Geofabrik
     (o Brasil inteiro ou uma região), sem o Overpass.
@@ -1101,18 +1138,22 @@ def gerar_pelo_pbf(
     Passos:
       1. os municípios do Brasil inteiro (IBGE) e o índice deles;
       2. o osmium filtra o arquivo e devolve os lugares (fonte_geofabrik);
-      3. cada lugar ganha o município e o estado pelo índice; os de outros
-         estados ficam de fora, e os fora do Brasil também (mais de 15 km de
-         qualquer município: no mar, ou num país vizinho);
-      4. cada estado pedido segue o mesmo caminho do Overpass: arruma, trava
+      3. o contorno do Brasil, do mesmo arquivo (fonte_geofabrik.
+         contorno_do_brasil);
+      4. cada lugar ganha o município e o estado (municipio_no_brasil); os de
+         outros estados ficam de fora, e os fora do Brasil também: mais de
+         15 km de qualquer município, ou do outro lado da fronteira (desde
+         08/12, um bairro de Rivera não vira mais "Santana do Livramento");
+      5. cada estado pedido segue o mesmo caminho do Overpass: arruma, trava
          e grava (conferir_e_gravar).
 
     Devolve (estados que falharam, total de bytes). Se o IBGE ou o osmium
-    falharem, nenhum estado é gravado. [baixar_ibge] e [extrair] são
-    trocados nos testes."""
-    if extrair is None:
+    falharem, nenhum estado é gravado. [baixar_ibge], [extrair] e
+    [contorno] são trocados nos testes."""
+    if extrair is None or contorno is None:
         import fonte_geofabrik as fg  # mora na mesma pasta (scripts/)
-        extrair = fg.elementos_do_pbf
+        extrair = extrair or fg.elementos_do_pbf
+        contorno = contorno or fg.contorno_do_brasil
     inicio = time.monotonic()
     print(f"\nArquivo: {pbf}", flush=True)
     try:
@@ -1124,22 +1165,29 @@ def gerar_pelo_pbf(
     except (RuntimeError, ValueError) as erro:
         print(f"   ✗ nada gravado: {erro}", flush=True)
         return list(ufs), 0
+    brasil = contorno(pbf)
 
     indice = IndiceMunicipios(municipios)
     por_uf: dict[str, list[dict]] = {uf: [] for uf in ufs}
-    outros_estados = fora = 0
+    contagem = {"dentro": 0, "perto": 0, "outros": 0, "vizinho": 0, "fora": 0}
     for lugar in lugares:
-        m = indice.achar(lugar["lat"], lugar["lon"])
+        m, situacao = municipio_no_brasil(indice, lugar["lat"], lugar["lon"], brasil)
         if m is None:
-            fora += 1
+            contagem[situacao] += 1
         elif m["uf"] in por_uf:
+            contagem[situacao] += 1
             lugar["municipio"] = m["nome"]
             por_uf[m["uf"]].append(lugar)
         else:
-            outros_estados += 1
+            contagem["outros"] += 1
     print(f"   {len(lugares)} lugares com nome no arquivo: "
-          f"{sum(len(v) for v in por_uf.values())} dos estados pedidos, "
-          f"{outros_estados} de outros estados, {fora} fora do Brasil", flush=True)
+          f"{contagem['dentro'] + contagem['perto']} dos estados pedidos "
+          f"({contagem['perto']} pelo município mais perto), "
+          f"{contagem['outros']} de outros estados, {contagem['vizinho']} do "
+          f"outro lado da fronteira, {contagem['fora']} longe de tudo", flush=True)
+    if brasil is None and contagem["vizinho"]:
+        print(f"   ! sem o contorno do Brasil, os {contagem['vizinho']} lugares "
+              "fora dos contornos do IBGE ficaram de fora", flush=True)
 
     falharam: list[str] = []
     total = 0

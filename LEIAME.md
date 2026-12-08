@@ -58,9 +58,23 @@ Um ponto por linha, agrupados por camada:
 
 Todo ponto tem `id` (`n` = ponto, `w` = área, `r` = conjunto, mais o número
 no OpenStreetMap), `lat` e `lon` (5 casas, cerca de 1 m) e, quando houver,
-`nome`. As áreas viram o ponto central delas. `h24` só aparece quando o
-lugar se declara aberto 24 horas (no horário ou no nome); sem informação,
-o campo não existe.
+`nome`. As áreas e os conjuntos viram o ponto central deles (o centro do
+retângulo que os cobre). `h24` só aparece quando o lugar se declara aberto 24
+horas (no horário ou no nome); sem informação, o campo não existe.
+
+O estado de cada ponto vem da malha municipal do IBGE (a mesma da busca). Um
+ponto um pouco fora dos contornos (um mirante numa ilhota, um posto num píer)
+fica no estado do município mais perto, até 15 km, desde que esteja dentro do
+contorno do Brasil no próprio OpenStreetMap (que inclui o mar territorial e as
+ilhas). O lado de lá da fronteira (Rivera, Pedro Juan Caballero, o lado
+argentino das Cataratas) fica de fora, como na busca.
+
+Os nomes das camadas e dos campos, e o tipo de cada campo, são um contrato
+com o app: campo novo pode entrar, mas renomear, tirar ou mudar o tipo de um
+campo quebra o app que já está no celular das pessoas. O
+`scripts/gerar_camadas.py` confere isso antes de gravar (a trava da
+estrutura), e o `scripts/comparar_camadas.py` compara uma rodada nova com a
+publicada.
 
 ## `busca/UF.json`
 
@@ -94,7 +108,10 @@ lugar por linha, agrupados por tipo:
 - `municipio`: em tudo que não é cidade, o município onde o lugar está,
   pela malha municipal do IBGE (para diferenciar lugares de mesmo nome). Um
   ponto um pouco fora dos contornos (uma praia na beira do mar) fica com o
-  município mais perto, até 15 km; mais longe que isso, fica sem o campo.
+  município mais perto, até 15 km, se estiver dentro do contorno do Brasil no
+  OpenStreetMap. Lugares do outro lado da fronteira não entram (desde
+  08/12/2026; antes, um bairro de Rivera, no Uruguai, podia aparecer como de
+  Santana do Livramento).
 - O mesmo lugar desenhado mais de uma vez (mesmo grupo, mesmo nome, a menos
   de 3 km) aparece uma vez só. Nas praias, basta o mesmo nome no mesmo
   município.
@@ -150,30 +167,30 @@ que quiser divulgar, corrigir ou tirar um evento: approdandopelomundo@gmail.com.
 
 ## Atualização
 
-As camadas: uma vez por mês, automaticamente, uma região por dia nos dias 1 a 5
-(`.github/workflows/camadas_mensal.yml`,
-no GitHub Actions). Viu um posto que fechou, uma lombada que não existe ou uma
-borracharia faltando? Corrija direto no
-[OpenStreetMap](https://www.openstreetmap.org): a correção entra aqui na
-atualização seguinte.
-
-A busca: uma vez por mês, automaticamente, os 27 estados no dia 6
-(`.github/workflows/busca_mensal.yml`), a partir do arquivo diário do
-OpenStreetMap distribuído pela [Geofabrik](https://download.geofabrik.de),
-filtrado com o [osmium](https://osmcode.org/osmium-tool/). Se a Geofabrik
-recusar a conexão do GitHub no dia 6, a tarefa tenta de novo no dia 7, em
-outra máquina. Se as duas falharem, a busca pode ser gerada num computador
-com o osmium instalado e publicada à mão:
+As camadas e a busca: uma vez por mês, automaticamente, os 27 estados das
+duas no dia 6 (`.github/workflows/dados_mensal.yml`, no GitHub Actions), a
+partir do arquivo diário do OpenStreetMap distribuído pela
+[Geofabrik](https://download.geofabrik.de), filtrado com o
+[osmium](https://osmcode.org/osmium-tool/). O arquivo do Brasil é baixado uma
+vez só para as duas. Se a Geofabrik recusar a conexão do GitHub no dia 6, a
+tarefa tenta de novo no dia 7, em outra máquina. Se as duas falharem, dá para
+gerar num computador com o osmium instalado e publicar à mão:
 
 ```bash
 curl -fL -C - -o ~/osm/brazil-latest.osm.pbf https://download.geofabrik.de/south-america/brazil-latest.osm.pbf
+python3 scripts/gerar_camadas.py --todos --pbf ~/osm/brazil-latest.osm.pbf
 python3 scripts/gerar_busca.py --todos --pbf ~/osm/brazil-latest.osm.pbf
 python3 scripts/atualizar_indice.py
-git add busca/ indice.json && git commit -m "Busca: atualização manual" && git push
+git add camadas/ busca/ indice.json && git commit -m "Camadas e busca: atualização manual" && git push
 ```
 
-Vale a mesma regra: um povoado, uma praia ou uma cachoeira faltando se
-corrige no OpenStreetMap. Uma sede de município desenhada duas vezes (um
+Até 07/12/2026, as camadas vinham do servidor público Overpass, uma região por
+dia nos dias 1 a 5. Ele continua no script como reserva (sem o `--pbf`).
+
+Viu um posto que fechou, uma lombada que não existe ou uma borracharia
+faltando? Corrija direto no [OpenStreetMap](https://www.openstreetmap.org): a
+correção entra aqui na atualização seguinte. Vale o mesmo para a busca: um
+povoado, uma praia ou uma cachoeira faltando se corrige no OpenStreetMap. Uma sede de município desenhada duas vezes (um
 ponto e o contorno, ou dois pontos) aparece só uma vez: fica o ponto mais
 antigo, e a tela da geração lista os descartados para correção.
 
@@ -183,7 +200,8 @@ fica no repositório do app) e publicada aqui.
 ## Créditos
 
 Camadas do mapa e lugares da busca: **© colaboradores do OpenStreetMap**, sob a ODbL 1.0
-(veja `LICENCA.md`). Municípios da busca: **IBGE** (malha municipal). Agenda de eventos: a fonte de cada evento está no
+(veja `LICENCA.md`). Municípios da busca e estado de cada ponto das camadas:
+**IBGE** (malha municipal). Agenda de eventos: a fonte de cada evento está no
 próprio evento.
 
 Contato: approdandopelomundo@gmail.com · <https://rodandopelomundo.com.br>

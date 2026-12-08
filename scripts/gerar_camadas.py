@@ -3,8 +3,7 @@
 scripts/gerar_camadas.py
 
 Gera os arquivos camadas/UF.json (um por estado) com as camadas do mapa do
-app Rodando Pelo Mundo (RPM), extraídas do OpenStreetMap pelo servidor
-público Overpass:
+app Rodando Pelo Mundo (RPM), extraídas do OpenStreetMap:
 
     pedágios, postos, oficinas de moto, estacionamento de moto, mirantes,
     lombadas e borracharias.
@@ -14,20 +13,35 @@ app, em lib/calculos/camadas_osm.dart: o mapa não muda de conteúdo quando o
 app trocar a busca direta no Overpass por estes arquivos. A única novidade é
 a camada de borracharias.
 
+DUAS FONTES para os mesmos lugares (o resto do caminho é igual):
+
+  - o arquivo .osm.pbf da Geofabrik, com --pbf (o caminho principal desde
+    08/12, o mesmo da busca): o osmium filtra o arquivo no próprio
+    computador, sem fila nem servidor público, e a malha do IBGE diz de qual
+    estado é cada ponto. Ver fonte_geofabrik.py e gerar_pelo_pbf;
+  - o servidor público Overpass, sem --pbf: sete consultas por estado. Em
+    dezembro de 2026 ele deixou de responder ao GitHub ("Network is
+    unreachable") e os espelhos deram 504: fica só como reserva.
+
 Uso (sempre a partir da raiz do repositório):
 
-    python3 scripts/gerar_camadas.py PE            # só Pernambuco
-    python3 scripts/gerar_camadas.py PE PB RN      # alguns estados
+    python3 scripts/gerar_camadas.py --todos --pbf ~/osm/brazil-latest.osm.pbf
+    python3 scripts/gerar_camadas.py PE --pbf ~/osm/brazil-latest.osm.pbf --pasta ~/camadas_teste
+    python3 scripts/gerar_camadas.py PE            # só Pernambuco, pelo Overpass
     python3 scripts/gerar_camadas.py --regiao sul  # uma região (ver REGIOES)
-    python3 scripts/gerar_camadas.py --todos       # os 27
     python3 scripts/gerar_camadas.py PE --forcar   # grava mesmo com queda grande
 
-Depois de gerar, rode o scripts/atualizar_indice.py, que atualiza o
-indice.json (o que o app lê para saber o que mudou).
+Depois de gerar na pasta camadas/, rode o scripts/atualizar_indice.py, que
+atualiza o indice.json (o que o app lê para saber o que mudou).
+
+A TRAVA DA ESTRUTURA: antes de gravar, o arquivo novo é conferido contra o
+CONTRATO com o app (CAMPOS_EXTRAS): nomes das camadas, nomes e tipos dos
+campos. Um arquivo que o app publicado não saiba ler nunca é gravado, nem
+com --forcar.
 
 Só usa a biblioteca padrão do Python (nada de pip install): roda igual no
-Fedora e no computador do GitHub (a tarefa mensal do GitHub Actions, que
-roda uma região por dia, nos dias 1 a 5 de cada mês).
+Fedora e no computador do GitHub (a tarefa mensal do GitHub Actions, junto
+com a busca, no dia 6 de cada mês).
 """
 
 from __future__ import annotations
@@ -61,10 +75,10 @@ UFS = [
     "SP", "SE", "TO",
 ]
 
-# Os estados de cada região. A tarefa mensal do GitHub roda UMA região por
-# dia (dias 1 a 5): os 27 de uma vez passariam do limite de tempo dela, já
-# que no GitHub cada consulta leva uns 30 a 40 s (o computador do GitHub
-# divide o endereço de internet com muita gente). O teste confere que cada
+# Os estados de cada região (o --regiao). Até 07/12, a tarefa mensal do
+# GitHub rodava UMA região por dia pelo Overpass (dias 1 a 5), porque lá
+# cada consulta levava uns 30 a 40 s. Com o arquivo da Geofabrik, os 27 saem
+# de uma vez; as regiões ficam para rodar à mão. O teste confere que cada
 # estado está em exatamente uma região.
 REGIOES = {
     "nordeste": ["AL", "BA", "CE", "MA", "PB", "PE", "PI", "RN", "SE"],
@@ -158,6 +172,55 @@ CAMADAS: dict[str, list[str]] = {
         'nwr["shop"="car_repair"]["name"~"borrach",i]',
     ],
 }
+
+# As camadas que só aceitam PONTO (node), como o "node[...]" do Overpass
+# acima. Sem esta regra, uma via com traffic_calming (uma rua inteira marcada
+# como lombada) viraria lombada no caminho da Geofabrik.
+CAMADAS_SO_PONTO = {"lombadas"}
+
+# Os MESMOS lugares das CAMADAS acima, escritos para o osmium, quando a fonte
+# é o arquivo da Geofabrik (--pbf). "nwr/amenity=fuel,motorcycle_parking" =
+# ponto, área ou conjunto com amenity igual a um desses valores; "n/" = só
+# ponto.
+#
+# O osmium não sabe exigir DUAS etiquetas juntas (parking E
+# motorcycle=designated; car_repair E "borrach" no nome). Então ele traz um
+# pouco a mais (toda via com motorcycle=designated, toda oficina de carro), e
+# quem decide o que fica é o mesmo classificar() do caminho do Overpass. O
+# teste confere que todo lugar das consultas do Overpass passa nestes filtros.
+FILTROS_OSMIUM = [
+    "nwr/barrier=toll_booth",
+    "nwr/amenity=fuel,motorcycle_parking",
+    "nwr/shop=car_repair,motorcycle,motorcycle_repair,tyres",
+    "nwr/motorcycle=designated",
+    "nwr/tourism=viewpoint",
+    "n/traffic_calming=" + ",".join(sorted(TIPOS_LOMBADA)),
+]
+
+# O CONTRATO com o app: os campos extras que cada camada pode ter, e o tipo
+# de cada um. É o que o lib/calculos/arquivos_camadas.dart (versão 1.0.0+5,
+# na loja) lê. Todo lugar tem ainda "id" (texto: n, w ou r + número), "lat" e
+# "lon" (números) e, se houver, "nome" (texto).
+#
+# Regra para mudar: campo NOVO pode (o app antigo ignora o que não conhece);
+# RENOMEAR, TIRAR ou MUDAR O TIPO de um campo, não, porque o app que já está
+# no celular das pessoas deixa de mostrar a informação. Mudança desse tipo
+# exige subir o FORMATO e uma versão nova do app antes.
+CAMPOS_EXTRAS: dict[str, dict[str, type]] = {
+    "pedagios": {"operador": str},
+    "postos": {"marca": str, "operador": str, "h24": bool},
+    "oficinasMoto": {"loja": bool},
+    "estacionamentoMoto": {"vagas": int, "pago": bool},
+    "mirantes": {"altitude": int},
+    "lombadas": {"tipo": str},
+    "borracharias": {"h24": bool},
+}
+CAMPOS_DE_TODOS: dict[str, type] = {"id": str, "lat": float, "lon": float, "nome": str}
+CAMPOS_OBRIGATORIOS = {"id", "lat", "lon"}
+# Valores que o app entende nos campos que não são texto livre.
+SO_VERDADEIRO = {"h24", "loja"}        # só aparecem quando são true
+TIPOS_DE_LOMBADA_NO_ARQUIVO = {"table", "cushion"}
+_ID_OSM = re.compile(r"^[nwr][0-9]+$")
 
 # "24h", "24 h", "24hs", "24 horas" no nome (ex.: "Borracharia 24 Horas").
 _NOME_24H = re.compile(r"\b24\s*(h|hs|hrs|horas)\b", re.IGNORECASE)
@@ -430,7 +493,8 @@ def ler_resposta(json_resposta: dict) -> list[dict]:
     - id: "n" (ponto), "w" (área/linha) ou "r" (conjunto) + o número do
       OpenStreetMap, igual ao app;
     - lat/lon: do ponto, ou o centro da área; 5 casas (cerca de 1 m);
-    - lugares sem posição ou de nenhuma camada ficam de fora.
+    - lugares sem posição ou de nenhuma camada ficam de fora, e também os
+      que não são ponto numa camada só de pontos (CAMADAS_SO_PONTO).
 
     Se o servidor avisar de erro no meio (o "remark", como "runtime error:
     Query timed out"), a resposta veio PELA METADE: lança ValueError, para
@@ -456,6 +520,8 @@ def ler_resposta(json_resposta: dict) -> list[dict]:
             continue
         camada = classificar(tags)
         if camada is None:
+            continue
+        if camada in CAMADAS_SO_PONTO and el.get("type") != "node":
             continue
         letra = {"node": "n", "way": "w"}.get(el.get("type"), "r")
         lugar = {
@@ -565,6 +631,96 @@ def problemas(novo: dict[str, int], anterior: dict[str, int] | None) -> list[str
     return motivos
 
 
+def _tipo_certo(valor: object, tipo: type) -> bool:
+    """Diz se [valor] é do [tipo] do contrato.
+
+    Dois cuidados do Python:
+      - True e False também contam como int (o bool é "filho" do int). Sem o
+        cuidado, "vagas": true passaria como número;
+      - lat, lon (float) aceitam número inteiro também: o app lê como "num",
+        e o JSON escreve -8.0 e -8 do mesmo jeito para ele."""
+    if tipo is bool:
+        return isinstance(valor, bool)
+    if isinstance(valor, bool):
+        return False
+    if tipo is float:
+        return isinstance(valor, (int, float))
+    return isinstance(valor, tipo)
+
+
+def problemas_de_estrutura(dados: object, uf: str | None = None,
+                           maximo: int = 10) -> list[str]:
+    """A TRAVA DA ESTRUTURA: confere um arquivo de camadas (já lido do JSON)
+    contra o CONTRATO com o app. Devolve os problemas em texto (lista vazia =
+    o app sabe ler tudo). No máximo [maximo] linhas, com "… e mais N" no fim,
+    para a tela não encher.
+
+    Confere:
+      1. o cabeçalho: formato (igual ao FORMATO), uf (a sigla, se for dada),
+         fonte e licenca (textos) e camadas (um dicionário);
+      2. as camadas: exatamente as de CAMADAS, na mesma ordem;
+      3. cada lugar: id, lat e lon presentes; cada campo com o tipo do
+         contrato (CAMPOS_DE_TODOS e CAMPOS_EXTRAS da camada); nenhum campo
+         fora do contrato (um campo novo de propósito entra primeiro em
+         CAMPOS_EXTRAS);
+      4. os valores fechados: h24 e loja só aparecem como true, vagas é maior
+         que zero, tipo é table ou cushion, o id é n/w/r + número, a lat fica
+         entre -90 e 90 e a lon entre -180 e 180.
+
+    Usada antes de gravar (conferir_e_gravar) e pelo comparar_camadas.py."""
+    achados: list[str] = []
+    if not isinstance(dados, dict):
+        return ["o arquivo não é um objeto JSON"]
+    if dados.get("formato") != FORMATO or isinstance(dados.get("formato"), bool):
+        achados.append(f"formato {dados.get('formato')!r} (o app lê {FORMATO})")
+    if uf is not None and dados.get("uf") != uf:
+        achados.append(f"uf {dados.get('uf')!r} (esperado {uf!r})")
+    for chave in ("fonte", "licenca"):
+        if not isinstance(dados.get(chave), str):
+            achados.append(f"{chave} ausente ou não é texto")
+    camadas = dados.get("camadas")
+    if not isinstance(camadas, dict):
+        return achados + ["camadas ausente ou não é um objeto"]
+    if list(camadas) != list(CAMADAS):
+        achados.append(f"camadas {list(camadas)} (esperado {list(CAMADAS)})")
+
+    for camada, itens in camadas.items():
+        if camada not in CAMPOS_EXTRAS:
+            continue  # já apontada acima
+        if not isinstance(itens, list):
+            achados.append(f"{camada}: não é uma lista")
+            continue
+        contrato = {**CAMPOS_DE_TODOS, **CAMPOS_EXTRAS[camada]}
+        for lugar in itens:
+            if not isinstance(lugar, dict):
+                achados.append(f"{camada}: lugar que não é objeto ({lugar!r})")
+                continue
+            quem = f"{camada} {lugar.get('id', '?')}"
+            for campo in CAMPOS_OBRIGATORIOS - lugar.keys():
+                achados.append(f"{quem}: sem {campo}")
+            for campo, valor in lugar.items():
+                tipo = contrato.get(campo)
+                if tipo is None:
+                    achados.append(f"{quem}: campo fora do contrato {campo!r}")
+                elif not _tipo_certo(valor, tipo):
+                    achados.append(f"{quem}: {campo} = {valor!r} não é {tipo.__name__}")
+                elif campo in SO_VERDADEIRO and valor is not True:
+                    achados.append(f"{quem}: {campo} = {valor!r} (só pode ser true)")
+                elif campo == "vagas" and valor < 1:
+                    achados.append(f"{quem}: vagas = {valor!r}")
+                elif campo == "tipo" and valor not in TIPOS_DE_LOMBADA_NO_ARQUIVO:
+                    achados.append(f"{quem}: tipo = {valor!r}")
+                elif campo == "id" and not _ID_OSM.match(valor):
+                    achados.append(f"{quem}: id fora do padrão n/w/r + número")
+                elif campo == "lat" and not -90 <= valor <= 90:
+                    achados.append(f"{quem}: lat = {valor!r}")
+                elif campo == "lon" and not -180 <= valor <= 180:
+                    achados.append(f"{quem}: lon = {valor!r}")
+    if len(achados) > maximo:
+        return achados[:maximo] + [f"… e mais {len(achados) - maximo}"]
+    return achados
+
+
 def gravar(arquivo: Path, conteudo: str) -> None:
     """Grava o arquivo de um jeito seguro: escreve primeiro num .tmp e só
     então troca pelo definitivo. Se o script parar no meio (queda de luz,
@@ -586,9 +742,9 @@ def gerar_uf(
     se não havia nada novo; False se falhou ou se a trava segurou.
 
     Passos: uma consulta por camada (com pausa entre elas) → junta e separa
-    por camada → confere com a versão anterior (a trava) → grava → imprime
-    o resumo. [baixar] e [pausa] podem ser trocados nos testes, para rodar
-    sem internet e sem esperar."""
+    por camada → conferir_e_gravar (a trava, a estrutura e a gravação).
+    [baixar] e [pausa] podem ser trocados nos testes, para rodar sem
+    internet e sem esperar."""
     print(f"\n{uf}", flush=True)
     lugares: list[dict] = []
     try:
@@ -600,8 +756,26 @@ def gerar_uf(
     except (RuntimeError, ValueError) as erro:
         print(f"   ✗ {uf} não gravado: {erro}", flush=True)
         return False
+    return conferir_e_gravar(uf, separar_por_camada(lugares), pasta, forcar)
 
-    por_camada = separar_por_camada(lugares)
+
+def conferir_e_gravar(
+    uf: str,
+    por_camada: dict[str, list[dict]],
+    pasta: Path,
+    forcar: bool,
+) -> bool:
+    """A parte final, igual nos dois caminhos (Overpass e Geofabrik).
+    Devolve True se gravou ou se não havia nada novo; False se uma das travas
+    segurou.
+
+      1. imprime a tabela antes × agora;
+      2. a trava das contagens (problemas): sem posto ou queda de mais de
+         30% numa camada. O --forcar passa por cima desta;
+      3. a trava da estrutura (problemas_de_estrutura): o arquivo tem que
+         sair do jeito que o app publicado sabe ler. Esta, nem o --forcar
+         passa;
+      4. grava (ou avisa que nada mudou)."""
     novo = contar(por_camada)
     arquivo = pasta / f"{uf}.json"
     anterior = ler_contagem_anterior(arquivo)
@@ -620,15 +794,151 @@ def gerar_uf(
         return False
 
     conteudo = montar_texto(uf, por_camada)
+    estrutura = problemas_de_estrutura(json.loads(conteudo), uf)
+    if estrutura:
+        for p in estrutura:
+            print(f"   ✗ estrutura: {p}", flush=True)
+        print(f"   ✗ {uf} não gravado: o arquivo sairia diferente do que o app "
+              "sabe ler (nem o --forcar grava)", flush=True)
+        return False
+
     if arquivo.exists() and arquivo.read_text(encoding="utf-8") == conteudo:
         print(f"   = {uf} sem mudanças", flush=True)
         return True
     gravar(arquivo, conteudo)
     # Tamanho em KB com ponto de milhar, do jeito brasileiro (1.234 KB).
     kb = f"{len(conteudo.encode('utf-8')) / 1024:,.0f}".replace(",", ".")
-    print(f"   ✓ {arquivo.relative_to(pasta.parent)} gravado ({kb} KB)",
-          flush=True)
+    print(f"   ✓ {arquivo} gravado ({kb} KB)", flush=True)
     return True
+
+
+# ---------------------------------------------------------------------------
+# O caminho da Geofabrik: um arquivo, todos os estados de uma vez
+# ---------------------------------------------------------------------------
+
+
+def separar_por_estado(
+    lugares: list[dict],
+    municipios: list[dict],
+    ufs: list[str],
+    brasil=None,
+) -> tuple[dict[str, list[dict]], dict[str, int], dict[str, int]]:
+    """Diz de qual ESTADO é cada lugar, pela malha municipal do IBGE (a
+    mesma da busca), e separa os lugares dos estados pedidos.
+
+    Para cada lugar, o gerar_busca.municipio_no_brasil:
+      - dentro do contorno de um município: o estado dele;
+      - fora de todos os contornos, a até 15 km da borda de algum município
+        E dentro do contorno do Brasil ([brasil]): o estado do município mais
+        perto. É o mirante numa ilhota, o posto num píer (o contorno do IBGE
+        é simplificado);
+      - até 15 km, mas fora do Brasil: o lado de lá da fronteira (o arquivo
+        da Geofabrik traz uma faixa dos países vizinhos: Rivera, Pedro Juan
+        Caballero, o lado argentino das Cataratas). Fica de fora (decisão de
+        08/12), como no Overpass. Sem o contorno do Brasil, esses e os da
+        costa ficam de fora, para não entrar nada de país vizinho;
+      - mais longe que isso: fica de fora.
+
+    Devolve:
+      - os lugares de cada estado pedido;
+      - a contagem geral para a tela: dentro, perto (pelo mais perto),
+        outros (de estados não pedidos), vizinho (outro país) e fora;
+      - por estado, quantos vieram pelo município mais perto."""
+    import gerar_busca as gb  # aqui dentro: o gerar_busca importa este arquivo
+
+    indice = gb.IndiceMunicipios(municipios)
+    por_uf: dict[str, list[dict]] = {uf: [] for uf in ufs}
+    perto_por_uf = {uf: 0 for uf in ufs}
+    contagem = {"dentro": 0, "perto": 0, "outros": 0, "vizinho": 0, "fora": 0}
+    for lugar in lugares:
+        municipio, situacao = gb.municipio_no_brasil(
+            indice, lugar["lat"], lugar["lon"], brasil)
+        if municipio is None:
+            contagem[situacao] += 1
+        elif municipio["uf"] not in por_uf:
+            contagem["outros"] += 1
+        else:
+            contagem[situacao] += 1
+            if situacao == "perto":
+                perto_por_uf[municipio["uf"]] += 1
+            por_uf[municipio["uf"]].append(lugar)
+    return por_uf, contagem, perto_por_uf
+
+
+def gerar_pelo_pbf(
+    ufs: list[str],
+    pbf: Path,
+    pasta: Path = PASTA_CAMADAS,
+    forcar: bool = False,
+    baixar_ibge: Callable[[str], list[dict]] | None = None,
+    extrair: Callable[[Path, list[str]], list[dict]] | None = None,
+    contorno: Callable[[Path], object] | None = None,
+) -> list[str]:
+    """Gera os estados pedidos a partir de UM arquivo .osm.pbf da Geofabrik
+    (o Brasil inteiro ou uma região), sem o Overpass. Devolve a lista dos
+    estados que falharam (vazia = todos certos).
+
+    Passos (o mesmo molde do gerar_busca.gerar_pelo_pbf):
+      1. os municípios do Brasil inteiro (IBGE: 54 pedidos, um ou dois min);
+      2. o osmium filtra o arquivo (FILTROS_OSMIUM) e devolve os lugares,
+         inclusive os conjuntos que não são área (relacoes_soltas);
+      3. ler_resposta classifica cada lugar, igual ao Overpass;
+      4. o contorno do Brasil, do mesmo arquivo (contorno_do_brasil);
+      5. separar_por_estado diz o estado de cada um e tira os de fora do
+         Brasil;
+      6. cada estado pedido passa pelo conferir_e_gravar (travas e gravação).
+
+    Se o IBGE ou o osmium falharem, nenhum estado é gravado (a versão
+    anterior continua valendo). [baixar_ibge], [extrair] e [contorno] são
+    trocados nos testes."""
+    import gerar_busca as gb  # aqui dentro: o gerar_busca importa este arquivo
+
+    if baixar_ibge is None:
+        baixar_ibge = gb.baixar_municipios
+    if extrair is None or contorno is None:
+        import fonte_geofabrik as fg
+
+        def extrair_com_conjuntos(arquivo: Path, filtros: list[str]) -> list[dict]:
+            return fg.elementos_do_pbf(arquivo, filtros, relacoes_soltas=True)
+
+        extrair = extrair or extrair_com_conjuntos
+        contorno = contorno or fg.contorno_do_brasil
+
+    inicio = time.monotonic()
+    print(f"\nArquivo: {pbf}", flush=True)
+    try:
+        print("   municípios do IBGE (os 27 estados, para saber de qual estado "
+              "é cada ponto)…", flush=True)
+        municipios = gb.baixar_municipios_do_brasil(baixar_ibge)
+        print(f"   {len(municipios)} municípios", flush=True)
+        lugares = ler_resposta({"elements": extrair(pbf, FILTROS_OSMIUM)})
+    except (RuntimeError, ValueError) as erro:
+        print(f"   ✗ nada gravado: {erro}", flush=True)
+        return list(ufs)
+    brasil = contorno(pbf)
+
+    print(f"   {len(lugares)} lugares das camadas no arquivo; separando por "
+          "estado…", flush=True)
+    por_uf, contagem, perto_por_uf = separar_por_estado(lugares, municipios, ufs, brasil)
+    print(f"   {contagem['dentro'] + contagem['perto']} dos estados pedidos "
+          f"({contagem['perto']} fora do contorno do IBGE, pelo município mais "
+          f"perto), {contagem['outros']} de outros estados, {contagem['vizinho']} "
+          f"do outro lado da fronteira, {contagem['fora']} longe de tudo · "
+          f"{gb.minutos_desde(inicio)} min até aqui", flush=True)
+    if brasil is None and contagem["vizinho"]:
+        print(f"   ! sem o contorno do Brasil, os {contagem['vizinho']} lugares "
+              "fora dos contornos do IBGE ficaram de fora", flush=True)
+
+    falharam: list[str] = []
+    for uf in ufs:
+        print(f"\n{uf}", flush=True)
+        if perto_por_uf[uf]:
+            print(f"   {perto_por_uf[uf]} lugares fora do contorno do IBGE "
+                  "(ficaram com o município mais perto, dentro do Brasil)", flush=True)
+        if not conferir_e_gravar(uf, separar_por_camada(por_uf[uf]), pasta, forcar):
+            falharam.append(uf)
+    print(f"\nTempo total: {gb.minutos_desde(inicio)} min", flush=True)
+    return falharam
 
 
 class PedidoParaParar(Exception):
@@ -655,6 +965,12 @@ def principal(argumentos: list[str] | None = None) -> int:
     leitor.add_argument("--todos", action="store_true", help="os 27 estados")
     leitor.add_argument("--forcar", action="store_true",
                         help="grava mesmo se a trava apontar queda grande")
+    leitor.add_argument("--pasta", type=Path, default=PASTA_CAMADAS,
+                        help="onde gravar (padrão: camadas/). Use uma pasta fora "
+                             "do repositório para uma rodada de teste.")
+    leitor.add_argument("--pbf", type=Path,
+                        help="lê de um arquivo .osm.pbf da Geofabrik (Brasil ou "
+                             "região) em vez do Overpass. Precisa do osmium.")
     args = leitor.parse_args(argumentos)
 
     if args.todos:
@@ -668,6 +984,9 @@ def principal(argumentos: list[str] | None = None) -> int:
         leitor.error(f"estados inválidos: {invalidas}" if invalidas
                      else "diga os estados (ex.: PE), uma --regiao ou --todos")
 
+    # expanduser: transforma o "~" de "~/camadas_teste" na pasta pessoal.
+    pasta = args.pasta.expanduser()
+
     # Se alguém (ou o sistema) mandar o script parar, avisa direito em vez de
     # sumir com "Terminado". Os estados já gravados continuam inteiros: a
     # gravação é segura (gravar) e o estado em andamento simplesmente não
@@ -676,11 +995,17 @@ def principal(argumentos: list[str] | None = None) -> int:
 
     falharam = []
     try:
-        for i, uf in enumerate(ufs):
-            if i > 0:
-                time.sleep(PAUSA_ENTRE_CONSULTAS)
-            if not gerar_uf(uf, forcar=args.forcar):
-                falharam.append(uf)
+        if args.pbf:
+            # O caminho da Geofabrik: um arquivo, todos os estados de uma vez.
+            falharam = gerar_pelo_pbf(ufs, args.pbf.expanduser(), pasta=pasta,
+                                      forcar=args.forcar)
+        else:
+            # O caminho do Overpass: um estado por vez, consulta por consulta.
+            for i, uf in enumerate(ufs):
+                if i > 0:
+                    time.sleep(PAUSA_ENTRE_CONSULTAS)
+                if not gerar_uf(uf, pasta=pasta, forcar=args.forcar):
+                    falharam.append(uf)
     except (KeyboardInterrupt, PedidoParaParar) as motivo:
         origem = ("Ctrl+C" if isinstance(motivo, KeyboardInterrupt)
                   else "um pedido de fora para parar (sinal SIGTERM)")
@@ -693,7 +1018,10 @@ def principal(argumentos: list[str] | None = None) -> int:
         print(f"Falharam: {', '.join(falharam)} (a versão anterior deles "
               "continua valendo).")
         return 1
-    print("Pronto. Agora rode: python3 scripts/atualizar_indice.py")
+    if pasta.resolve() == PASTA_CAMADAS.resolve():
+        print("Pronto. Agora rode: python3 scripts/atualizar_indice.py")
+    else:
+        print(f"Pronto (rodada de teste em {pasta}: o índice não muda).")
     return 0
 
 

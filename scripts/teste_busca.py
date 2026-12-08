@@ -517,8 +517,41 @@ class TesteFiltrosOsmium(unittest.TestCase):
         self.assertEqual(pares_osmium, pares_overpass())
 
 
+class BrasilFalso:
+    """Um contorno do Brasil de mentira: tudo a leste da longitude -36,20 (a
+    borda oeste de Caruaru no IBGE falso) é Brasil, inclusive o mar."""
+
+    def contem(self, lat, lon):
+        return lon > -36.20
+
+
+class TesteMunicipioNoBrasil(unittest.TestCase):
+
+    def test_dentro_perto_vizinho_e_fora(self):
+        indice = gb.IndiceMunicipios(PE_FALSO)
+        brasil = BrasilFalso()
+        m, situacao = gb.municipio_no_brasil(indice, -8.13, -34.90, brasil)
+        self.assertEqual((m["nome"], situacao), ("Recife", "dentro"))
+        m, situacao = gb.municipio_no_brasil(indice, -7.93, -34.857, brasil)
+        self.assertEqual((m["nome"], situacao), ("Recife", "perto"))
+        self.assertEqual(gb.municipio_no_brasil(indice, -8.12, -36.23, brasil),
+                         (None, "vizinho"))
+        self.assertEqual(gb.municipio_no_brasil(indice, -3.85, -32.42, brasil),
+                         (None, "fora"))
+        # Sem o contorno do Brasil, o "perto" vira "vizinho" (fica de fora).
+        self.assertEqual(gb.municipio_no_brasil(indice, -7.93, -34.857, None),
+                         (None, "vizinho"))
+
+    def test_localizar_diz_se_e_dentro_ou_perto(self):
+        indice = gb.IndiceMunicipios(PE_FALSO)
+        self.assertEqual(indice.localizar(-8.13, -34.90)[1], True)
+        self.assertEqual(indice.localizar(-7.93, -34.857)[1], False)
+        self.assertEqual(indice.localizar(-3.85, -32.42), (None, False))
+
+
 class TesteGeofabrik(unittest.TestCase):
-    """O caminho do arquivo .osm.pbf, com o IBGE e o osmium falsos."""
+    """O caminho do arquivo .osm.pbf, com o IBGE, o osmium e o contorno do
+    Brasil falsos."""
 
     def setUp(self):
         self.pasta = Path(tempfile.mkdtemp()) / "busca"
@@ -547,7 +580,22 @@ class TesteGeofabrik(unittest.TestCase):
     def gerar(self, ufs=("PE",), **kw):
         return gb.gerar_pelo_pbf(list(ufs), Path("/tmp/falso.osm.pbf"), pasta=self.pasta,
                                  baixar_ibge=kw.pop("baixar_ibge", self.ibge_falso),
-                                 extrair=kw.pop("extrair", self.extrair_falso), **kw)
+                                 extrair=kw.pop("extrair", self.extrair_falso),
+                                 contorno=kw.pop("contorno", lambda pbf: BrasilFalso()),
+                                 **kw)
+
+    def test_lado_de_la_da_fronteira_nao_entra(self):
+        # Um bairro uns 4 km a oeste de Caruaru, no "país vizinho" do
+        # BrasilFalso: perto de um município do IBGE, mas fora do Brasil.
+        # Antes de 08/12, ele entrava como bairro de Caruaru.
+        self.elementos.append(no(9, -8.12, -36.23, place="suburb", name="Barrio Vecino"))
+        self.elementos.append(no(10, -8.13, -34.855, place="locality", name="Pedra no Mar"))
+        falharam, _ = self.gerar()
+        self.assertEqual(falharam, [])
+        texto = (self.pasta / "PE.json").read_text(encoding="utf-8")
+        self.assertNotIn("Barrio Vecino", texto)
+        # Um ponto no mar, uns 500 m a leste de Recife, é do Brasil: entra.
+        self.assertIn("Pedra no Mar", texto)
 
     def ler(self, uf="PE"):
         return json.loads((self.pasta / f"{uf}.json").read_text(encoding="utf-8"))

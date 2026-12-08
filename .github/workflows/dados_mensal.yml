@@ -1,0 +1,228 @@
+# .github/workflows/dados_mensal.yml
+#
+# A TAREFA MENSAL dos dados do OpenStreetMap: as CAMADAS do mapa
+# (camadas/UF.json) e os lugares da BUSCA sem internet (busca/UF.json).
+#
+# Desde 08/12, as duas saem do MESMO arquivo: a tarefa baixa uma vez o
+# arquivo do Brasil inteiro da Geofabrik (OpenStreetMap, atualizado todo dia),
+# e o osmium filtra aqui mesmo, no computador do GitHub. Sem fila nem servidor
+# público sobrecarregado: os 27 estados das duas saem de uma vez, num dia só
+# (dia 6). Este arquivo se chamava busca_mensal.yml. Antes, as camadas iam pelo Overpass, uma região por dia nos dias
+# 1 a 5 (a tarefa "Camadas mensais", apagada em 08/12): em dezembro de 2026
+# o Overpass deixou de responder ao GitHub e nada foi publicado.
+#
+# SEGUNDA CHANCE NO DIA 7: a Geofabrik às vezes recusa a conexão das
+# máquinas do GitHub (bloqueio de faixas de IP da nuvem; na primeira
+# execução, em 01/12, a conexão foi recusada em menos de 1 s, e na segunda,
+# em outra máquina, passou). Por isso a tarefa também está agendada para o
+# dia 7, em outra máquina; ela só trabalha se a do dia 6 não tiver atualizado
+# as duas no mês (passo "Conferir se o mês já foi atualizado").
+#
+# CADA PASSO DE GERAR TEM O SEU LIMITE DE TEMPO, menor que o da tarefa: se um
+# deles passar do limite (ou falhar), o GitHub para só aquele passo, e o
+# "Publicar" roda assim mesmo com o que ficou pronto. Em 02/12, o limite era
+# só da tarefa inteira, e o corte veio antes do Publicar: nada foi publicado.
+# Os estados são gravados um a um, de um jeito seguro (gravar), então o que
+# ficou pela metade simplesmente não muda.
+#
+# Se algum estado falhar (as travas), os que deram certo são publicados, os
+# que falharam continuam com a versão anterior, e a tarefa termina marcada
+# como falha: o GitHub manda um e-mail avisando. Se as duas chances falharem
+# no download, a reserva é gerar no computador (ver LEIAME, "Atualização").
+#
+# Custo: nenhum (repositório público).
+
+name: Camadas e busca mensais
+
+on:
+  schedule:
+    - cron: "17 9 6 * *"    # dia 6, 06h17 de Brasília
+    - cron: "17 9 7 * *"    # dia 7: segunda chance, só se o dia 6 não atualizou
+  workflow_dispatch:
+    inputs:
+      gerar:
+        description: "O que gerar"
+        type: choice
+        options: [camadas e busca, só as camadas, só a busca]
+        default: camadas e busca
+      estados:
+        description: "Só estes estados, separados por espaço (ex.: BA SP). Vazio = os 27."
+        required: false
+        default: ""
+      forcar:
+        description: "Gravar mesmo se a trava apontar queda grande (a trava da estrutura das camadas continua valendo)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# Toda tarefa que mexe no indice.json fica no grupo "dados": uma nunca roda
+# junto com a outra (a segunda espera a primeira terminar). Hoje só existe
+# esta; o nome do grupo era "camadas" quando havia duas tarefas.
+concurrency:
+  group: dados
+  cancel-in-progress: false
+
+env:
+  # O arquivo do Brasil inteiro na Geofabrik (o "-latest" sempre aponta para
+  # o mais novo).
+  ARQUIVO_OSM: https://download.geofabrik.de/south-america/brazil-latest.osm.pbf
+
+jobs:
+  dados:
+    runs-on: ubuntu-latest
+    # A soma dos limites dos passos (5 + 5 + 40 + 40 + 40 + 10) cabe com
+    # folga em 150 min: o corte da tarefa inteira nunca chega antes do
+    # Publicar. A busca sozinha levou uns 50 min em 01/12 (download e IBGE
+    # pesam mais que o filtro).
+    timeout-minutes: 150
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v6
+
+      # Só na segunda chance (cron do dia 7): se as DUAS (camadas/SP.json e
+      # busca/SP.json) já têm versão deste mês no índice (AAAAMM...), o dia 6
+      # deu certo e esta rodada para aqui, sem baixar nada. Nas outras (dia 6
+      # e botão), sempre segue.
+      - name: Conferir se o mês já foi atualizado
+        id: conferir
+        env:
+          AGENDA: ${{ github.event.schedule }}
+        run: |
+          MES=$(TZ=America/Sao_Paulo date +%Y%m)
+          versao() {
+            python3 -c "import json, sys; print(json.load(open('indice.json'))['arquivos'].get(sys.argv[1], {}).get('versao', ''))" "$1"
+          }
+          CAMADAS=$(versao camadas/SP.json)
+          BUSCA=$(versao busca/SP.json)
+          echo "Mês: $MES · camadas/SP.json: $CAMADAS · busca/SP.json: $BUSCA"
+          if [ "$AGENDA" = "17 9 7 * *" ] && [ "${CAMADAS:0:6}" = "$MES" ] && [ "${BUSCA:0:6}" = "$MES" ]; then
+            echo "As duas já foram atualizadas neste mês (dia 6): nada a fazer."
+            echo "pular=sim" >> "$GITHUB_OUTPUT"
+          fi
+
+      # O que gerar: pela agenda, sempre as duas; pelo botão, a escolha.
+      - name: Escolher o que gerar
+        id: escolha
+        if: steps.conferir.outputs.pular != 'sim'
+        env:
+          GERAR: ${{ inputs.gerar }}
+        run: |
+          CAMADAS=sim; BUSCA=sim
+          if [ "$GERAR" = "só as camadas" ]; then BUSCA=nao; fi
+          if [ "$GERAR" = "só a busca" ]; then CAMADAS=nao; fi
+          echo "camadas=$CAMADAS" >> "$GITHUB_OUTPUT"
+          echo "busca=$BUSCA" >> "$GITHUB_OUTPUT"
+          echo "Camadas: $CAMADAS · busca: $BUSCA"
+
+      # O osmium entra ANTES dos testes: assim os testes de integração
+      # (teste_fonte_geofabrik.py) rodam com o programa de verdade.
+      - name: Instalar o osmium
+        if: steps.conferir.outputs.pular != 'sim'
+        timeout-minutes: 5
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq osmium-tool
+          osmium --version
+
+      - name: Testes dos scripts
+        if: steps.conferir.outputs.pular != 'sim'
+        timeout-minutes: 5
+        run: python3 -m unittest discover -s scripts -p "teste_*.py"
+
+      # -f: erro HTTP (404, 503) faz o passo falhar, em vez de gravar a
+      # página de erro como se fosse o arquivo; -L: segue o redirecionamento
+      # do "-latest"; --retry-all-errors: tenta de novo em QUALQUER erro,
+      # inclusive conexão recusada (o --retry sozinho só cobre tempo
+      # esgotado e erros 5xx, e foi por isso que a primeira execução de 01/12
+      # desistiu na hora); 5 tentativas com 1 min entre elas.
+      - name: Baixar o arquivo do OpenStreetMap (Geofabrik)
+        if: steps.conferir.outputs.pular != 'sim'
+        timeout-minutes: 40
+        run: |
+          curl -fL --retry 5 --retry-all-errors --retry-delay 60 --connect-timeout 30 \
+               -o "$RUNNER_TEMP/brasil.osm.pbf" "$ARQUIVO_OSM"
+          ls -lh "$RUNNER_TEMP/brasil.osm.pbf"
+
+      # continue-on-error + timeout-minutes: se algum estado falhar (código
+      # 1) ou o passo passar de 40 min, a tarefa segue para publicar o que
+      # deu certo. O aviso de falha fica para o último passo.
+      # As camadas vêm primeiro: são elas que o mapa do app usa em todo
+      # passeio.
+      - name: Gerar as camadas
+        id: camadas
+        if: steps.conferir.outputs.pular != 'sim' && steps.escolha.outputs.camadas == 'sim'
+        continue-on-error: true
+        timeout-minutes: 40
+        env:
+          ESTADOS: ${{ inputs.estados }}
+          FORCAR: ${{ inputs.forcar }}
+        run: |
+          if [ -n "$ESTADOS" ]; then ALVO="$ESTADOS"; else ALVO="--todos"; fi
+          EXTRA=""
+          if [ "$FORCAR" = "true" ]; then EXTRA="--forcar"; fi
+          echo "Rodando: $ALVO $EXTRA"
+          python3 -u scripts/gerar_camadas.py $ALVO $EXTRA --pbf "$RUNNER_TEMP/brasil.osm.pbf"
+
+      - name: Gerar a busca
+        id: busca
+        if: steps.conferir.outputs.pular != 'sim' && steps.escolha.outputs.busca == 'sim'
+        continue-on-error: true
+        timeout-minutes: 40
+        env:
+          ESTADOS: ${{ inputs.estados }}
+          FORCAR: ${{ inputs.forcar }}
+        run: |
+          if [ -n "$ESTADOS" ]; then ALVO="$ESTADOS"; else ALVO="--todos"; fi
+          EXTRA=""
+          if [ "$FORCAR" = "true" ]; then EXTRA="--forcar"; fi
+          echo "Rodando: $ALVO $EXTRA"
+          python3 -u scripts/gerar_busca.py $ALVO $EXTRA --pbf "$RUNNER_TEMP/brasil.osm.pbf"
+
+      # A ordem importa por causa da AGENDA DE EVENTOS, que é publicada do
+      # computador do RPM e divide o indice.json com as camadas e a busca:
+      #   1. um commit para as camadas e outro para a busca (só esta tarefa
+      #      mexe nelas, então o "git pull --rebase" nunca dá conflito);
+      #   2. git pull --rebase: traz o que foi publicado enquanto a tarefa
+      #      rodava (uma agenda nova, por exemplo);
+      #   3. SÓ AGORA o índice, montado em cima de tudo junto.
+      # Só faz commit do que mudou; sem nada novo, o push não envia nada.
+      # Roda mesmo se um dos passos de gerar falhou ou passou do tempo (eles
+      # têm continue-on-error); só não roda se o download falhou.
+      - name: Publicar
+        if: steps.conferir.outputs.pular != 'sim'
+        timeout-minutes: 10
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          HOJE=$(TZ=America/Sao_Paulo date +%d/%m/%Y)
+          # Uma pasta que ainda não existe (primeira rodada) é pulada.
+          if [ -d camadas ]; then git add camadas/; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Camadas: atualização automática de $HOJE"
+          fi
+          if [ -d busca ]; then git add busca/; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Busca: atualização automática de $HOJE"
+          fi
+          git pull --rebase
+          python3 scripts/atualizar_indice.py
+          git add indice.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Índice: atualização automática de $HOJE"
+          fi
+          git push
+
+      - name: Avisar se algum estado falhou
+        # Falhou (código 1) ou passou do tempo: o GitHub marca "failure" ou
+        # "cancelled". Pulado (o botão escolheu só uma) não conta.
+        if: >-
+          contains(fromJSON('["failure", "cancelled"]'), steps.camadas.outcome) ||
+          contains(fromJSON('["failure", "cancelled"]'), steps.busca.outcome)
+        env:
+          CAMADAS: ${{ steps.camadas.outcome }}
+          BUSCA: ${{ steps.busca.outcome }}
+        run: |
+          echo "::error::Camadas: $CAMADAS · busca: $BUSCA. Os estados que deram certo foram publicados; os que falharam (ou ficaram de fora por tempo) continuam com a versão anterior. Veja os passos 'Gerar as camadas' e 'Gerar a busca'."
+          exit 1
