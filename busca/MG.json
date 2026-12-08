@@ -6881,7 +6881,7 @@
 {"id":"n14454480478","lat":-17.35479,"lon":-41.69673,"nome":"Boa Sorte","municipio":"Itaipé"},
 {"id":"n14454480479","lat":-17.38297,"lon":-41.60827,"nome":"Córrego Embaúba","municipio":"Itaipé"},
 {"id":"n14454480480","lat":-17.41009,"lon":-41.60708,"nome":"Córrego do Chifre","municipio":"Itaipé"},
-{"id":"n14454480481","lat":-17.45362,"lon":-41.62757,"nome":"Caroca","municipio":"Itaipé"},
+{"id":"n14454480481","lat":-17.46721,"lon":-41.61504,"nome":"Caroca","municipio":"Itaipé"},
 {"id":"n14454480482","lat":-17.46704,"lon":-41.64075,"nome":"Pedra d'Água","municipio":"Itaipé"},
 {"id":"n14454480483","lat":-17.49203,"lon":-41.68292,"nome":"Rio Manso","municipio":"Itaipé"},
 {"id":"n14454480484","lat":-17.4036,"lon":-41.71011,"nome":"Monte Alto","municipio":"Itaipé"},
@@ -6890,6 +6890,7 @@
 {"id":"n14454480487","lat":-17.39335,"lon":-41.64665,"nome":"Felicíssimo Coelho","municipio":"Itaipé"},
 {"id":"n14454480488","lat":-17.39136,"lon":-41.64435,"nome":"Barro Amarelo","municipio":"Itaipé"},
 {"id":"n14454480489","lat":-17.4267,"lon":-41.6559,"nome":"Canelão","municipio":"Itaipé"},
+{"id":"n14459429349","lat":-17.38868,"lon":-41.61105,"nome":"Fazenda Três Rios","municipio":"Itaipé"},
 {"id":"r10704566","lat":-20.56988,"lon":-46.5707,"nome":"Microrregião Jaraguá","municipio":"São João Batista do Glória"},
 {"id":"r10704568","lat":-20.58474,"lon":-46.54876,"nome":"Microrregião Capetinga","municipio":"São João Batista do Glória"},
 {"id":"r10704569","lat":-20.43123,"lon":-46.46135,"nome":"Microrregião Retiro da Prata","municipio":"São João Batista do Glória"},
@@ -8060,7 +8061,6 @@
 {"id":"n7012555862","lat":-19.79146,"lon":-43.99948,"nome":"Base da Torre do Teleférico Itaú","municipio":"Ribeirão das Neves"},
 {"id":"n7012555863","lat":-19.79851,"lon":-44.00217,"nome":"Torre do Teleférico das Caçambas de Cimentos Itaú","municipio":"Ribeirão das Neves"},
 {"id":"n7012555924","lat":-19.80538,"lon":-44.00477,"nome":"Torre do Teleférico das Caçambas da Cimentos Portland Itaú","municipio":"Ribeirão das Neves"},
-{"id":"n7017141426","lat":-19.82254,"lon":-44.01123,"nome":"Torre do Teleférico das Caçambas da Cimento Portland Itaú","municipio":"Ribeirão das Neves"},
 {"id":"n7017157577","lat":-19.86818,"lon":-44.02856,"nome":"Morro do Confisco","municipio":"Contagem"},
 {"id":"n7051900025","lat":-19.78842,"lon":-43.99835,"nome":"Torre Teleférico Itaú","municipio":"Ribeirão das Neves"},
 {"id":"n7052095793","lat":-20.33903,"lon":-46.08137,"nome":"Canion de São Leão","municipio":"Piumhi"},
@@ -12918,7 +12918,7 @@
 {"id":"n4853412980","lat":-18.95883,"lon":-47.00226,"nome":"Santo Antônio","municipio":"Patrocínio"},
 {"id":"n4853412981","lat":-18.96844,"lon":-47.00057,"nome":"Eneias Ferreira de Aguiar","municipio":"Patrocínio"},
 {"id":"n4853412982","lat":-18.96048,"lon":-46.99414,"nome":"Morada Nova","municipio":"Patrocínio"},
-{"id":"n4853412983","lat":-18.95985,"lon":-46.98807,"nome":"Dom Diva","municipio":"Patrocínio"},
+{"id":"n4853412983","lat":-18.95736,"lon":-46.98641,"nome":"Dona Diva","municipio":"Patrocínio"},
 {"id":"n4853412984","lat":-18.95313,"lon":-46.98993,"nome":"São Vicente","municipio":"Patrocínio"},
 {"id":"n4853412985","lat":-18.94604,"lon":-46.99851,"nome":"Marciano Brandão","municipio":"Patrocínio"},
 {"id":"n4853412986","lat":-18.93993,"lon":-47.00458,"nome":"São Cristovão","municipio":"Patrocínio"},
@@ -15977,6 +15977,9 @@
 {"id":"n14434016010","lat":-19.47564,"lon":-42.44819,"nome":"Parques do Vale","municipio":"Caratinga"},
 {"id":"n14454480490","lat":-17.42805,"lon":-41.67819,"nome":"Cascalho","municipio":"Itaipé"},
 {"id":"n14454480491","lat":-17.4022,"lon":-41.67022,"nome":"Centro","municipio":"Itaipé"},
+{"id":"n14457540619","lat":-19.99008,"lon":-44.39403,"nome":"Vivenda do Vale","municipio":"Mateus Leme"},
+{"id":"n14461369552","lat":-19.19336,"lon":-42.05346,"nome":"Império do Lago","municipio":"Engenheiro Caldas"},
+{"id":"n14461523355","lat":-19.4701,"lon":-42.50258,"nome":"Cidade Nova","municipio":"Santana do Paraíso"},
 {"id":"r3408703","lat":-19.96935,"lon":-44.00591,"nome":"Bairro das Indústrias I","municipio":"Belo Horizonte"},
 {"id":"r3408707","lat":-19.97767,"lon":-44.01943,"nome":"Barreiro de Baixo","municipio":"Belo Horizonte"},
 {"id":"r3408723","lat":-19.94606,"lon":-43.99928,"nome":"Cabana do Pai Tomás","municipio":"Belo Horizonte"},
@@ -17394,6 +17397,7 @@
 {"id":"w1531673389","lat":-19.16897,"lon":-47.6682,"nome":"Casa da Cultura","municipio":"Nova Ponte"},
 {"id":"w1540053934","lat":-19.73764,"lon":-47.9168,"nome":"Museu de Arte Decorativa","municipio":"Uberaba"},
 {"id":"w1545554415","lat":-19.92877,"lon":-44.08376,"nome":"Casa de Cacos","municipio":"Contagem"},
-{"id":"w1550571234","lat":-20.3846,"lon":-43.50723,"nome":"Casa de Joaquim José da Silva Xavier","municipio":"Ouro Preto"}
+{"id":"w1550571234","lat":-20.3846,"lon":-43.50723,"nome":"Casa de Joaquim José da Silva Xavier","municipio":"Ouro Preto"},
+{"id":"w1590382961","lat":-21.11793,"lon":-44.16858,"nome":"Museu da Moto","municipio":"Tiradentes"}
 ]
 }}

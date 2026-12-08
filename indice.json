@@ -1,6 +1,6 @@
 {
   "formato": 1,
-  "gerado_em": "2026-12-06T15:00:43-03:00",
+  "gerado_em": "2026-12-08T17:36:56-03:00",
   "arquivos": {
     "camadas/AC.json": {
       "versao": 202611062124,
@@ -14,9 +14,9 @@
       ]
     },
     "camadas/AL.json": {
-      "versao": 202611061951,
-      "bytes": 86402,
-      "sha256": "5d5092c6a8346e5b8509058303f780f137f5fda7498d651ff22c97bb103bb99a",
+      "versao": 202612081736,
+      "bytes": 86984,
+      "sha256": "fa1c83ca9354b910cd46e7574e60a896d5844a940d1efe4ab4b53e1ee19f8cc1",
       "bbox": [
         -10.408,
         -38.199,
@@ -25,9 +25,9 @@
       ]
     },
     "camadas/AM.json": {
-      "versao": 202611062124,
+      "versao": 202612081736,
       "bytes": 46880,
-      "sha256": "7934baa755662b7386932453d6c98870e9148add04b36ae9970f7913fa6d71a7",
+      "sha256": "3b8145a6804412706da48517db60311b4dcb8a75034db7f89ddc376aa4549bf3",
       "bbox": [
         -8.768,
         -69.944,
@@ -47,9 +47,9 @@
       ]
     },
     "camadas/BA.json": {
-      "versao": 202611061951,
-      "bytes": 498660,
-      "sha256": "59c05a16d5948d418b8bc80e4203f9f794dc9b0a3afbbed79945e088cf2d29b9",
+      "versao": 202612081736,
+      "bytes": 500806,
+      "sha256": "0012085335b6d5e765c668adf134dbf7773344d6b8c162db071f34140a331f8a",
       "bbox": [
         -18.264,
         -46.273,
@@ -58,20 +58,20 @@
       ]
     },
     "camadas/CE.json": {
-      "versao": 202611061951,
-      "bytes": 215899,
-      "sha256": "9c6e5945ae5e56d35bb7773c820fec7f5f59e23874db7323103cc433316810be",
+      "versao": 202612081736,
+      "bytes": 217986,
+      "sha256": "e4599e1273c3801eeac05c755156f74941070d5798622c415d5e17761ff305f9",
       "bbox": [
         -7.83,
         -41.327,
         -2.822,
-        -37.346
+        -37.32
       ]
     },
     "camadas/DF.json": {
-      "versao": 202611070622,
-      "bytes": 91331,
-      "sha256": "a981802428d1624a9a1faa453b5f0c4a96bc9a97f61d5d5922a364eae3af24cc",
+      "versao": 202612081736,
+      "bytes": 91740,
+      "sha256": "f4b4229cc5f7c7327f12b944c072e897728aa600df1d4e71fca84a5c7a902436",
       "bbox": [
         -16.05,
         -48.207,
@@ -80,31 +80,31 @@
       ]
     },
     "camadas/ES.json": {
-      "versao": 202611070747,
-      "bytes": 196611,
-      "sha256": "c07280db401021d6d779aff681788bb5358f5577798db4788805641ed3868bf9",
+      "versao": 202612081736,
+      "bytes": 196430,
+      "sha256": "ea13b587ba31484e1a8a1c85ff4e0ab398f15a4823fcc0a072142afa12d00099",
       "bbox": [
         -21.206,
-        -41.85,
+        -41.852,
         -17.98,
         -39.713
       ]
     },
     "camadas/GO.json": {
-      "versao": 202611070622,
-      "bytes": 92692,
-      "sha256": "8aaa702575a1af2d79d007ec2d926f4fbc5fc134725b1c2bc4bfaf9a50624834",
+      "versao": 202612081736,
+      "bytes": 133165,
+      "sha256": "1081c9cd0cb9827fbe08a69c200605506bb62df1219c3af6a3742e60edaa2473",
       "bbox": [
         -19.187,
         -53.211,
-        -12.942,
+        -12.841,
         -46.313
       ]
     },
     "camadas/MA.json": {
-      "versao": 202611061951,
-      "bytes": 91905,
-      "sha256": "7549219f760d5f82459888cb70769f98bd85fbdbcb4ef7c53d9795e1b4d84cba",
+      "versao": 202612081736,
+      "bytes": 92044,
+      "sha256": "570070107a231ef84c574d3ed7c43970c4b356e2bad7ea070b3280c3bfea05e6",
       "bbox": [
         -9.112,
         -48.427,
@@ -113,20 +113,20 @@
       ]
     },
     "camadas/MG.json": {
-      "versao": 202611070526,
-      "bytes": 626742,
-      "sha256": "65398c49b886ed7d0fd9d241b63fef8b47bbe3a71c8dc17bfda8e34ccc5e63eb",
+      "versao": 202612081736,
+      "bytes": 630020,
+      "sha256": "9a2eb814d7cef302401250f51d49f8ac561f3458610e63e5e95b2d173b243ff0",
       "bbox": [
-        -22.895,
+        -22.891,
         -50.87,
         -14.268,
         -40.15
       ]
     },
     "camadas/MS.json": {
-      "versao": 202611070526,
-      "bytes": 153142,
-      "sha256": "c1d4445204ad080f5ecfa8b8b34fc891d7bb5e802d3a9f96cbe8f20b7e953afe",
+      "versao": 202612081736,
+      "bytes": 153471,
+      "sha256": "ea359fbe764dc4a0b6787ca86f1a63efb99bfb0df5bad8d1f959c3de57404951",
       "bbox": [
         -24.003,
         -57.879,
@@ -135,9 +135,9 @@
       ]
     },
     "camadas/MT.json": {
-      "versao": 202611070526,
-      "bytes": 145285,
-      "sha256": "b287b06d5b95a061ac7ab4a21d30c70cdb9fd21080879216afb4f013818f883a",
+      "versao": 202612081736,
+      "bytes": 145980,
+      "sha256": "f4fb6c13ee67393e7e141b3856498f71a198297fd7a26d008dcc556c11a04b53",
       "bbox": [
         -17.959,
         -61.494,
@@ -146,9 +146,9 @@
       ]
     },
     "camadas/PA.json": {
-      "versao": 202611062124,
-      "bytes": 130861,
-      "sha256": "b74423a0a99edc7a79ce470bc67b08471a7c7fe9f68c7b425aba73fbc1b14987",
+      "versao": 202612081736,
+      "bytes": 131522,
+      "sha256": "609e86c182de19379834a7217d9d04f1fb37d02ad63ad185cc115bf03bf6fbcb",
       "bbox": [
         -9.537,
         -57.764,
@@ -157,9 +157,9 @@
       ]
     },
     "camadas/PB.json": {
-      "versao": 202611061951,
-      "bytes": 122204,
-      "sha256": "e44d9f2505a62e5cb9e89aefc32b3b91684da1a3b30c0c95e97dbcbed6f7f568",
+      "versao": 202612081736,
+      "bytes": 125493,
+      "sha256": "25d50a12fc9a1b8db6550672f7320d61b264bcb99491f03fe0183f5b7085d9d1",
       "bbox": [
         -8.156,
         -38.74,
@@ -168,9 +168,9 @@
       ]
     },
     "camadas/PE.json": {
-      "versao": 202611061626,
-      "bytes": 140991,
-      "sha256": "a71539ef52ae0b3f7010f9887dcf292e1045cad5db6a6eafce2fe78f0391c75a",
+      "versao": 202612081736,
+      "bytes": 143373,
+      "sha256": "ad6a9237aaffd5df7f9cf97f82da89fc8f22ab61c11c205b407d9292cef428c4",
       "bbox": [
         -9.432,
         -41.009,
@@ -179,9 +179,9 @@
       ]
     },
     "camadas/PI.json": {
-      "versao": 202611061951,
-      "bytes": 99537,
-      "sha256": "639af1628a54d84daa807807bafc644b9da4b4909d9ef823bd40688dbbf7b2fa",
+      "versao": 202612081736,
+      "bytes": 99678,
+      "sha256": "4eb15b3e10db579c4dfddd9475eb97e17ae634dffcfdafb85bc3eb598eaea194",
       "bbox": [
         -10.84,
         -45.821,
@@ -190,20 +190,20 @@
       ]
     },
     "camadas/PR.json": {
-      "versao": 202611070526,
-      "bytes": 359030,
-      "sha256": "9c1dcc2672135045c5819aee757976e14d6ebf19d66b17001c2d8ea8e47f90ef",
+      "versao": 202612081736,
+      "bytes": 359771,
+      "sha256": "75591222218be00d180c4c4ae32d1530b676f8a426eab23a7386d849e0c9b922",
       "bbox": [
         -26.61,
-        -54.6,
+        -54.601,
         -22.548,
         -48.224
       ]
     },
     "camadas/RJ.json": {
-      "versao": 202611070747,
-      "bytes": 756988,
-      "sha256": "0b07f43415580046510171148fdfb11c9ac3e417f159f65a0c2918d7c3c52654",
+      "versao": 202612081736,
+      "bytes": 759551,
+      "sha256": "5e67dc959edf3c8d1aa7461bea5ece04b21ef1c1e18f78dae39878840a9fba92",
       "bbox": [
         -23.363,
         -44.822,
@@ -212,9 +212,9 @@
       ]
     },
     "camadas/RN.json": {
-      "versao": 202611061951,
-      "bytes": 111169,
-      "sha256": "77bc7a84de22412a47c499b6223f5370644541c1e635ac582cf7f45ab0e33111",
+      "versao": 202612081736,
+      "bytes": 112100,
+      "sha256": "f1c60bc74337b3c71a71544c3cf4353453c52d1fefaff5807fd0333c3aee03df",
       "bbox": [
         -6.947,
         -38.499,
@@ -223,9 +223,9 @@
       ]
     },
     "camadas/RO.json": {
-      "versao": 202611062124,
-      "bytes": 28537,
-      "sha256": "ef98d2fa0de44355705654f1bf894855a370acd9318a543ad44f0dc4816a8f9e",
+      "versao": 202612081736,
+      "bytes": 28781,
+      "sha256": "4f4d0c53b7a644aef06c085d338f631eee4b2c7990eefdd90581d36913e86ab5",
       "bbox": [
         -13.425,
         -66.614,
@@ -234,9 +234,9 @@
       ]
     },
     "camadas/RR.json": {
-      "versao": 202611062124,
-      "bytes": 19434,
-      "sha256": "04294f221f26c800658b8ff22fe19449aa51b7b6deebd17d8c15bef8c36cfc67",
+      "versao": 202612081736,
+      "bytes": 19747,
+      "sha256": "355cbb9ecf510d9005716467dfe9b39063dd78e66f895fbfa05832d4f9810610",
       "bbox": [
         -0.221,
         -61.757,
@@ -245,9 +245,9 @@
       ]
     },
     "camadas/RS.json": {
-      "versao": 202611070526,
-      "bytes": 497898,
-      "sha256": "f90fc9dd43cf1de7c06a41f91411b54dc90f5858f0fb9e31f6dba1142be8c2b0",
+      "versao": 202612081736,
+      "bytes": 497243,
+      "sha256": "88f67f5a20a313eba930788e410bbe6ffeb8353a76ef9b92d2a6b115e84ac052",
       "bbox": [
         -33.693,
         -57.551,
@@ -256,9 +256,9 @@
       ]
     },
     "camadas/SC.json": {
-      "versao": 202611070526,
-      "bytes": 932619,
-      "sha256": "7d01cbe990e84411f19409d0f7f1d955a1319cc031165eb7b9c71b5051178cda",
+      "versao": 202612081736,
+      "bytes": 942862,
+      "sha256": "bfb40f37a611cd5e327aba7615ad096a6f3b993c3b05e464e20dae65276cd64c",
       "bbox": [
         -29.326,
         -53.776,
@@ -278,9 +278,9 @@
       ]
     },
     "camadas/SP.json": {
-      "versao": 202611070747,
-      "bytes": 2476462,
-      "sha256": "a403977fae18d5f77e0e63a02d2801b969ee6c1557232da88ba6f47111f9740e",
+      "versao": 202612081736,
+      "bytes": 2501386,
+      "sha256": "21228421a001add5fb10c5efba2d3c59ab6528e35bcb3709684e56b1b7632746",
       "bbox": [
         -25.015,
         -53.057,
@@ -289,9 +289,9 @@
       ]
     },
     "camadas/TO.json": {
-      "versao": 202611062124,
+      "versao": 202612081736,
       "bytes": 32928,
-      "sha256": "c71522811502cdee78b4b43e80bce14215da23b402ffc3c56d55c3849be71971",
+      "sha256": "ba94ff9caa5396bb98acc219e5ef10c057d2eb459d9529e1ca389dc9870856e2",
       "bbox": [
         -13.035,
         -49.631,
@@ -300,9 +300,9 @@
       ]
     },
     "busca/AC.json": {
-      "versao": 202612012314,
-      "bytes": 177394,
-      "sha256": "b61d160072105177d4bf539bf23531bcb037092f86e694de8531a36fca701fde"
+      "versao": 202612081736,
+      "bytes": 167287,
+      "sha256": "6d03a85e67327a8eaeb590ff10f9395d2fea1b61f8241ed06b8e9515e775e873"
     },
     "busca/AL.json": {
       "versao": 202612061500,
@@ -310,34 +310,34 @@
       "sha256": "0a968fb4e9acf36b916f38f738849638e925c284b5c29bae1aa03f5709397303"
     },
     "busca/AM.json": {
-      "versao": 202612061500,
-      "bytes": 568543,
-      "sha256": "288c70d88ecc0e3bc35a9f2256cb658a5142632f3e45ce59c2f9c467f9e38e04"
+      "versao": 202612081736,
+      "bytes": 553709,
+      "sha256": "8f6a4e09c5086d4c44218ab10e452a67f9fac90be4d3639c1ee00837379b274b"
     },
     "busca/AP.json": {
-      "versao": 202612012314,
-      "bytes": 104359,
-      "sha256": "46606cb2b4ae071b65d2207c6a3630eaedf88735b7f99cd18e68cf07e77bdd13"
+      "versao": 202612081736,
+      "bytes": 91252,
+      "sha256": "e4f4846aca2917170d0c4ed6a73219d9626d54f974509bdb60d47da997c01dc5"
     },
     "busca/BA.json": {
-      "versao": 202612061500,
-      "bytes": 2785143,
-      "sha256": "49865e3bb095701628c4335bcbdec9564bdc42444460da544abb5fee777e2fb2"
+      "versao": 202612081736,
+      "bytes": 2785172,
+      "sha256": "4e3eddd21e0eff9d6052da1e843b9fd313d3b9e777bedb80ee1ef7fa5df23ae1"
     },
     "busca/CE.json": {
-      "versao": 202612061500,
-      "bytes": 604935,
-      "sha256": "8c4009e81b0c7a03601caa6fc7b6e2e98c8797bb98840aa1bdd9f5917d444cf0"
+      "versao": 202612081736,
+      "bytes": 610821,
+      "sha256": "6ad4e2998d16a690009a37fb85eec73cc6d6f91e22a67108400998698802e5d8"
     },
     "busca/DF.json": {
-      "versao": 202612012314,
-      "bytes": 73639,
-      "sha256": "73de424f3156133c77cbba08e7ad3bbd30c2b4febf1c626ec34e76a9216c0999"
+      "versao": 202612081736,
+      "bytes": 73968,
+      "sha256": "94a8418f32c6f63f63626d2114f58e559d88a1b6057ce0a39d68a4a83f67e3b3"
     },
     "busca/ES.json": {
-      "versao": 202612061500,
-      "bytes": 521561,
-      "sha256": "9d115b1a5be3bec2dcc8e13273e99fe77fcedaef50fefd0c4af9671f1a79fbcf"
+      "versao": 202612081736,
+      "bytes": 521353,
+      "sha256": "d9bcee812f6e3af3178a6a54ba0a7877a4c89502e79b74ed6ef4b7396eb81d82"
     },
     "busca/GO.json": {
       "versao": 202612061500,
@@ -345,29 +345,29 @@
       "sha256": "77a697586adde8a1537a721763aabfdfa67584d682e7448a401d771ded9d8542"
     },
     "busca/MA.json": {
-      "versao": 202612061500,
-      "bytes": 626943,
-      "sha256": "b347dcce2c6767e9bfd920a32266c36c34786132f5a27fc9339e9a3f8b64a534"
+      "versao": 202612081736,
+      "bytes": 627466,
+      "sha256": "a89e91cc26e07dddce6388ac2a399693471d4113970339fc2cc1f7839c302620"
     },
     "busca/MG.json": {
-      "versao": 202612061500,
-      "bytes": 1796418,
-      "sha256": "24b46ac4e6c9138401d42ad32e5870f8605558165097966386d267790ed72207"
+      "versao": 202612081736,
+      "bytes": 1796796,
+      "sha256": "2cad9c9f8fc433abde0db1a91a10772bb1b78c8fcf03adae70157231ad0a151a"
     },
     "busca/MS.json": {
-      "versao": 202612061500,
-      "bytes": 239671,
-      "sha256": "a410e2e07417c6bfd01ae0917bc832433d7b6b58183ff66b63fc64b0404bcc37"
+      "versao": 202612081736,
+      "bytes": 231318,
+      "sha256": "c17415585576f00571ca3540d5db3fe3c685d6dd019e1c8d7f8487bbfc6a6d8f"
     },
     "busca/MT.json": {
-      "versao": 202612061500,
-      "bytes": 331792,
-      "sha256": "e08007c770f8a431cd7e920bf52607a66f5631a28da8a600a4eb7e7e6e50fa90"
+      "versao": 202612081736,
+      "bytes": 328129,
+      "sha256": "e44d1f38bd0a5aee343588ef4c03b99780bc1272f49428868915bbed0954d107"
     },
     "busca/PA.json": {
-      "versao": 202612012314,
-      "bytes": 614055,
-      "sha256": "7a21bfd76c19eecdf0b6ce0eb57c70a0478177a5dbc7761b213f768de4373920"
+      "versao": 202612081736,
+      "bytes": 613903,
+      "sha256": "0c010e579dfb2bea777ec4521782fd94fdaa903feb2d8995bc783d4abaef65c5"
     },
     "busca/PB.json": {
       "versao": 202612012314,
@@ -375,9 +375,9 @@
       "sha256": "ec58d7efd956ddc741b62ed2871f60130b6a10f6b6d4931c2e102436c9b759c2"
     },
     "busca/PE.json": {
-      "versao": 202612061500,
+      "versao": 202612081736,
       "bytes": 454209,
-      "sha256": "247b6234e607c5f2bc9f82704433ea26484b2754f3e430a68028c9d266346b97"
+      "sha256": "d1c7a156ca7918f9ac764712cd6721e66e2e7ee7b2a39574517527e8c8f4e91c"
     },
     "busca/PI.json": {
       "versao": 202612061500,
@@ -385,39 +385,39 @@
       "sha256": "7a575d4518dcdf6f3ccf9109af6b5e34ea6624af0119f94a6f353b4528e6e60d"
     },
     "busca/PR.json": {
-      "versao": 202612061500,
-      "bytes": 628675,
-      "sha256": "578507947238f63fce94e6b99adeaa5f73b0777ac338466ceafbee0f16480c78"
+      "versao": 202612081736,
+      "bytes": 620609,
+      "sha256": "6b09c45c0c8757933f801ff471c28711baf05930ca19afde2d24d47a874a41d2"
     },
     "busca/RJ.json": {
-      "versao": 202612061500,
-      "bytes": 493397,
-      "sha256": "32ace07e237a534b19d38dfea5d511971ee74c0ec51d33cda944c374bee0e432"
+      "versao": 202612081736,
+      "bytes": 493730,
+      "sha256": "19fa5e8921dcd7ecc2e269546b97af9f57a02c7a7f932a16a53a9cdc6a4a44da"
     },
     "busca/RN.json": {
-      "versao": 202612012314,
-      "bytes": 188405,
-      "sha256": "56f91648435b6d17303bdc49d88f84184b0706fa5df238a4291475f8d43f95ad"
+      "versao": 202612081736,
+      "bytes": 189131,
+      "sha256": "c16641e55f09453174f0a670992c12eadebd19b06cfce32bf75cb6867992053a"
     },
     "busca/RO.json": {
-      "versao": 202612061500,
-      "bytes": 82487,
-      "sha256": "c971f1ae79cab3d909c7de0db1f412763a17e21a1e95c1f89469d8b1fa349d41"
+      "versao": 202612081736,
+      "bytes": 73988,
+      "sha256": "845338dd7cc1f3e8171f1948783c2142ce06c647d03c31a658c42c2520ced271"
     },
     "busca/RR.json": {
-      "versao": 202612012314,
-      "bytes": 158466,
-      "sha256": "286373d7fee6945d12ad3537f5505cc8d4af7ea62284a49a7a044e37dc71a824"
+      "versao": 202612081736,
+      "bytes": 136024,
+      "sha256": "5cb39824de488e7adca3c3604a5daf3dbca5e8ff62ec297cb81e3b0ae12914fa"
     },
     "busca/RS.json": {
-      "versao": 202612061500,
-      "bytes": 1348934,
-      "sha256": "a5a53c8d9e763e3b55c545f4409c254869c155b7ebc1328f2a481d5098920e0f"
+      "versao": 202612081736,
+      "bytes": 1328847,
+      "sha256": "b3727ebab1d63fd93b6e84909cf6e5867ed770c38be03e6e349ff591295f3ecd"
     },
     "busca/SC.json": {
-      "versao": 202612061500,
-      "bytes": 990999,
-      "sha256": "c26cb9ffa17b7056cfec450d6ac441198e33cc66fc05009454b23d79b2e7bfc5"
+      "versao": 202612081736,
+      "bytes": 990317,
+      "sha256": "a9c800de273798bb5b325027cda08f4bdce92ca74d8504bdae5486c73081f4c2"
     },
     "busca/SE.json": {
       "versao": 202612012314,
@@ -425,9 +425,9 @@
       "sha256": "ac9d61c0ca7be2f9e5d802024d0c36dc400aacda9a1fddb8badb4e78e9d64842"
     },
     "busca/SP.json": {
-      "versao": 202612061500,
-      "bytes": 2247343,
-      "sha256": "ecdc0fa78939b9c8b6bdce46ca853a8199023c77a457e63d5c4bbf7f6672d4cb"
+      "versao": 202612081736,
+      "bytes": 2248847,
+      "sha256": "08b9a48f4825350397365ced570878d2b694974705241c0ad76442b95c3cc51b"
     },
     "busca/TO.json": {
       "versao": 202612061500,

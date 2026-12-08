@@ -81,6 +81,8 @@
 {"id":"n13168280901","lat":-12.75502,"lon":-60.10225,"nome":"Parada Grande","h24":true},
 {"id":"n13623927501","lat":-11.43934,"lon":-61.45333,"nome":"Posto 2000"},
 {"id":"n13625150501","lat":-11.43851,"lon":-61.45466,"nome":"Posto 2000"},
+{"id":"n14397515501","lat":-8.76063,"lon":-63.8829,"nome":"Posto Bom Samaritano"},
+{"id":"n14460579713","lat":-8.75054,"lon":-63.88808,"nome":"Posto Shell","marca":"Shell"},
 {"id":"r11826875","lat":-8.79953,"lon":-63.837,"nome":"Auto posto Miriam II - Irmãos Batista"},
 {"id":"r13916002","lat":-10.71765,"lon":-62.25157,"nome":"Posto Ipiranga","marca":"Ipiranga"},
 {"id":"r16733259","lat":-10.7204,"lon":-62.25913,"nome":"Posto Sandero","marca":"Ipiranga"},
@@ -133,7 +135,7 @@
 {"id":"w916493316","lat":-11.93024,"lon":-61.99391,"nome":"Posto Pinheirão","marca":"Ipiranga","operador":"Ipiranga"},
 {"id":"w918402697","lat":-11.92809,"lon":-61.99397,"nome":"Posto Brasil","marca":"Petrobras"},
 {"id":"w924607450","lat":-11.92933,"lon":-61.98831,"nome":"Posto Pioneiro","marca":"BR"},
-{"id":"w924608776","lat":-11.92932,"lon":-61.98328,"nome":"Posto Girassol"},
+{"id":"w924608776","lat":-11.92931,"lon":-61.98328,"nome":"Posto Girassol"},
 {"id":"w933008043","lat":-10.87457,"lon":-61.95783,"nome":"Posto Vitória"},
 {"id":"w933008046","lat":-10.86859,"lon":-61.96626,"nome":"Posto Jumbinho"},
 {"id":"w940866967","lat":-11.92955,"lon":-61.99879,"nome":"Posto Avenida","marca":"Petrobras"},
@@ -437,7 +439,8 @@
 {"id":"n13373183474","lat":-8.7965,"lon":-63.89661},
 {"id":"n13376259374","lat":-8.74509,"lon":-63.85654},
 {"id":"n13376259384","lat":-8.74899,"lon":-63.85476},
-{"id":"n13376259385","lat":-8.74849,"lon":-63.85486}
+{"id":"n13376259385","lat":-8.74849,"lon":-63.85486},
+{"id":"n14400172023","lat":-10.89251,"lon":-61.92804,"tipo":"table"}
 ],
 "borracharias":[
 {"id":"n7005932304","lat":-11.16814,"lon":-61.90135,"nome":"Borracharia do Zelão"},

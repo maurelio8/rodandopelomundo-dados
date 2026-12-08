@@ -663,12 +663,16 @@
 {"id":"n3561096757","lat":-15.68779,"lon":-47.61199,"nome":"Cachoeira do Vale Perdido","municipio":"Brasília"},
 {"id":"n3782410057","lat":-15.58318,"lon":-48.05454,"nome":"Cachoeira Mãe","municipio":"Brasília"},
 {"id":"n4249341714","lat":-15.5952,"lon":-47.74608,"nome":"Cachoeira da Embrapa","municipio":"Brasília"},
+{"id":"n4699153754","lat":-15.71087,"lon":-47.86165,"nome":"Cachoeira do Urubu","municipio":"Brasília"},
 {"id":"n5057558279","lat":-15.97276,"lon":-48.08733,"nome":"Cachoeira Ponte Alta","municipio":"Brasília"},
 {"id":"n6557642388","lat":-16.00442,"lon":-48.02104,"nome":"Cachoeira do Bolinha","municipio":"Brasília"},
 {"id":"n7474041896","lat":-15.8425,"lon":-47.71077,"nome":"Prainha","municipio":"Brasília"},
 {"id":"n9672031318","lat":-15.75425,"lon":-48.08171,"nome":"Bica d'água","municipio":"Brasília"},
+{"id":"n10312158414","lat":-15.68695,"lon":-47.89268,"nome":"Cachoeira da Invernada","municipio":"Brasília"},
 {"id":"n12027183162","lat":-15.90896,"lon":-48.18392,"nome":"Cachoeira Roda D'água","municipio":"Brasília"},
-{"id":"n12031826897","lat":-15.57452,"lon":-48.15139,"nome":"Cachoeira do paredão (SEARA)","municipio":"Brasília"}
+{"id":"n12031826897","lat":-15.57452,"lon":-48.15139,"nome":"Cachoeira do paredão (SEARA)","municipio":"Brasília"},
+{"id":"n14461125425","lat":-15.53434,"lon":-48.02993,"nome":"Cachoeira Escondida","municipio":"Brasília"},
+{"id":"n14461142482","lat":-15.64097,"lon":-47.86972,"nome":"Cachoeira dos Buritis","municipio":"Brasília"}
 ],
 "turismo":[
 {"id":"n2458513423","lat":-15.54014,"lon":-48.10546,"nome":"Rainha","municipio":"Brasília"},
@@ -680,7 +684,6 @@
 {"id":"n2811101616","lat":-15.75705,"lon":-47.81034,"nome":"Farol do Cerrado","municipio":"Brasília"},
 {"id":"n3267593505","lat":-15.79665,"lon":-47.88846,"nome":"Museu Nacional dos Correios","municipio":"Brasília"},
 {"id":"n4423672291","lat":-15.79685,"lon":-47.81141,"nome":"lago","municipio":"Brasília"},
-{"id":"n4699153754","lat":-15.71087,"lon":-47.86165,"nome":"Cachoeira do Urubu","municipio":"Brasília"},
 {"id":"n4777799622","lat":-15.98351,"lon":-48.04178,"nome":"Mansão Brilhante","municipio":"Brasília"},
 {"id":"n4956083822","lat":-15.8839,"lon":-48.09999,"nome":"PEC - Ponto de Encontro Comunitário","municipio":"Brasília"},
 {"id":"n4962956721","lat":-15.80305,"lon":-47.88501,"nome":"Museu de Valores do Banco Central","municipio":"Brasília"},

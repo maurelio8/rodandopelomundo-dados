@@ -293,6 +293,7 @@
 {"id":"n4551542459","lat":-19.99987,"lon":-40.89149,"nome":"Alto Jatibocas","municipio":"Itarana"},
 {"id":"n4633763513","lat":-20.65761,"lon":-40.61766,"nome":"Reta Grande","municipio":"Guarapari"},
 {"id":"n5049211207","lat":-18.80796,"lon":-40.68666,"nome":"Cedrolândia","municipio":"Nova Venécia"},
+{"id":"n5361955785","lat":-20.94578,"lon":-40.89769,"nome":"Piabanha do Norte","municipio":"Itapemirim"},
 {"id":"n5363097251","lat":-20.79586,"lon":-41.17375,"nome":"São Joaquim","municipio":"Cachoeiro de Itapemirim"},
 {"id":"n5683396652","lat":-20.98157,"lon":-41.55856,"nome":"Bonsucesso","pop":324,"municipio":"Apiacá"},
 {"id":"n5918192553","lat":-20.52047,"lon":-40.48214,"nome":"Amarelos","municipio":"Guarapari"},
@@ -314,7 +315,6 @@
 {"id":"n7322418319","lat":-20.39792,"lon":-41.69986,"nome":"Santa Clara do Caparaó","municipio":"Iúna"},
 {"id":"n7327072290","lat":-18.6659,"lon":-40.79638,"nome":"Paulista","municipio":"Barra de São Francisco"},
 {"id":"n7646308459","lat":-20.5211,"lon":-40.98477,"nome":"Castelinho","municipio":"Vargem Alta"},
-{"id":"n7711020577","lat":-20.93206,"lon":-40.92301,"nome":"Palmital","municipio":"Itapemirim"},
 {"id":"n10270532863","lat":-18.85752,"lon":-39.93616,"nome":"Paulista","municipio":"São Mateus"},
 {"id":"n13064431775","lat":-19.4002,"lon":-39.96683,"nome":"Gravatá","municipio":"Linhares"},
 {"id":"n13525380723","lat":-21.18469,"lon":-40.92491,"nome":"balneário de são João","municipio":"Marataízes"},
@@ -324,12 +324,11 @@
 {"id":"n13996572082","lat":-20.3544,"lon":-40.38335,"nome":"Itaquari","municipio":"Cariacica"},
 {"id":"n13996572083","lat":-20.42148,"lon":-40.32672,"nome":"Jucu","municipio":"Vila Velha"},
 {"id":"n13996612513","lat":-20.90437,"lon":-40.7801,"nome":"Itaipava","municipio":"Itapemirim"},
-{"id":"n13996612514","lat":-20.93222,"lon":-40.92251,"nome":"Piabanha do Norte","municipio":"Itapemirim"},
+{"id":"n13996612514","lat":-20.93212,"lon":-40.92287,"nome":"Palmital","municipio":"Itapemirim"},
 {"id":"n14000451508","lat":-18.80712,"lon":-40.85186,"nome":"Vargem Alegre","municipio":"Barra de São Francisco"},
 {"id":"n14000571917","lat":-20.46579,"lon":-41.58972,"nome":"Santíssima Trindade","municipio":"Iúna"},
 {"id":"n14397752291","lat":-20.15529,"lon":-40.18528,"nome":"Nova Almeida","municipio":"Serra"},
 {"id":"n14399488102","lat":-20.19547,"lon":-40.25564,"nome":"Carapina","municipio":"Serra"},
-{"id":"n14399837787","lat":-19.10039,"lon":-40.67228,"nome":"Braço do Sul","municipio":"São Domingos do Norte"},
 {"id":"n14400797091","lat":-18.62574,"lon":-39.74655,"nome":"Cricaré","municipio":"Conceição da Barra"}
 ],
 "povoados":[
@@ -562,8 +561,6 @@
 {"id":"n5361955780","lat":-20.81259,"lon":-41.02724,"nome":"Gruta de Cima","municipio":"Cachoeiro de Itapemirim"},
 {"id":"n5361955781","lat":-20.84181,"lon":-41.03778,"nome":"Gruta","municipio":"Cachoeiro de Itapemirim"},
 {"id":"n5361955783","lat":-20.97999,"lon":-40.91669,"nome":"Limão","municipio":"Itapemirim"},
-{"id":"n5361955784","lat":-20.9527,"lon":-40.92274,"nome":"Piabanha do Norte","municipio":"Itapemirim"},
-{"id":"n5361955785","lat":-20.9493,"lon":-40.89841,"nome":"Retiro","municipio":"Itapemirim"},
 {"id":"n5363097252","lat":-20.68173,"lon":-41.18865,"nome":"Humaitá","municipio":"Cachoeiro de Itapemirim"},
 {"id":"n5363097253","lat":-20.69334,"lon":-41.07157,"nome":"Pedra Branca","municipio":"Vargem Alta"},
 {"id":"n5363097254","lat":-20.68133,"lon":-41.04836,"nome":"Claros Dias","municipio":"Vargem Alta"},
@@ -581,7 +578,7 @@
 {"id":"n5375693704","lat":-20.56357,"lon":-40.76627,"nome":"Cristo","municipio":"Alfredo Chaves"},
 {"id":"n5683396651","lat":-21.11441,"lon":-41.26852,"nome":"Santa Rosa de Lima","municipio":"Mimoso do Sul"},
 {"id":"n5685296671","lat":-18.50738,"lon":-40.01794,"nome":"Nova Lima","municipio":"São Mateus"},
-{"id":"n5732555393","lat":-19.30882,"lon":-40.27182,"nome":"Córrego São Francisco","municipio":"Rio Bananal"},
+{"id":"n5732555393","lat":-19.30882,"lon":-40.27182,"nome":"São Francisco","municipio":"Rio Bananal"},
 {"id":"n5914752842","lat":-20.80041,"lon":-41.40886,"nome":"Quilombo do Sítio dos Crioulos","municipio":"Jerônimo Monteiro"},
 {"id":"n5918192564","lat":-20.52453,"lon":-40.47009,"nome":"Acapulco","municipio":"Guarapari"},
 {"id":"n6274219293","lat":-20.59049,"lon":-40.67909,"nome":"Córrego Veado","municipio":"Alfredo Chaves"},
@@ -2793,7 +2790,8 @@
 {"id":"n13064431782","lat":-19.38636,"lon":-40.01312,"nome":"Quintas do Sossego","municipio":"Linhares"},
 {"id":"n13588053662","lat":-21.15886,"lon":-40.90093,"nome":"Tiririca","municipio":"Marataízes"},
 {"id":"n13622721860","lat":-21.15555,"lon":-40.89269,"nome":"micinho","municipio":"Marataízes"},
-{"id":"n14117749691","lat":-20.58408,"lon":-41.49717,"nome":"Ponte do Ernesto","municipio":"Muniz Freire"}
+{"id":"n14117749691","lat":-20.58408,"lon":-41.49717,"nome":"Ponte do Ernesto","municipio":"Muniz Freire"},
+{"id":"n14399837787","lat":-19.10039,"lon":-40.67228,"nome":"Braço do Sul","municipio":"São Domingos do Norte"}
 ],
 "bairros":[
 {"id":"n253045607","lat":-20.67113,"lon":-40.4994,"nome":"Centro","municipio":"Guarapari"},
