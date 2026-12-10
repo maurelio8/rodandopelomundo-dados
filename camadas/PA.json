@@ -335,6 +335,7 @@
 {"id":"n14429887258","lat":-1.43613,"lon":-48.47723},
 {"id":"n14460728213","lat":-5.37576,"lon":-49.13929,"nome":"Posto Lustosão","marca":"Ipiranga"},
 {"id":"n14460737104","lat":-5.37078,"lon":-49.17699,"nome":"Posto Do Porto","marca":"Petrobas"},
+{"id":"n14470479489","lat":-1.81833,"lon":-46.41091,"nome":"MB Auto Posto"},
 {"id":"r6233616","lat":-1.91191,"lon":-55.5159},
 {"id":"r11204129","lat":-3.21337,"lon":-52.2323,"nome":"Posto Araguaia","marca":"Petrobras"},
 {"id":"w145209408","lat":-6.02582,"lon":-49.90242,"nome":"Auto Posto Porto Chagas","marca":"Texaco"},
@@ -677,6 +678,8 @@
 {"id":"n13384526771","lat":-6.08177,"lon":-49.85673,"nome":"Jupi Motos","loja":true},
 {"id":"n13917861966","lat":-6.3987,"lon":-48.55526,"nome":"NR Motos"},
 {"id":"n14103476701","lat":-1.29642,"lon":-47.92481,"nome":"Rondão Motos","loja":true},
+{"id":"n14468280379","lat":-6.39392,"lon":-48.56435,"nome":"WM Motos"},
+{"id":"n14468280473","lat":-6.39346,"lon":-48.56272,"nome":"Maximo Motos"},
 {"id":"w424016520","lat":-1.45629,"lon":-48.49708,"nome":"Revermar Motocenter","loja":true},
 {"id":"w442484631","lat":-6.06941,"lon":-49.90054,"nome":"Revemar MotoCenter","loja":true},
 {"id":"w486248803","lat":-5.3503,"lon":-49.08106,"nome":"Revemar Motocenter","loja":true},
@@ -706,7 +709,8 @@
 {"id":"w1382112574","lat":-6.39018,"lon":-48.56074,"nome":"LMotos JBike"},
 {"id":"w1382112576","lat":-6.39033,"lon":-48.56092,"nome":"Acesg - Assessoria Contábil"},
 {"id":"w1382112645","lat":-6.39096,"lon":-48.56148,"nome":"Ferreira Motos"},
-{"id":"w1395006685","lat":-3.86824,"lon":-54.21288,"nome":"Veloz","loja":true}
+{"id":"w1395006685","lat":-3.86824,"lon":-54.21288,"nome":"Veloz","loja":true},
+{"id":"w1586635273","lat":-6.3926,"lon":-48.56109}
 ],
 "estacionamentoMoto":[
 {"id":"n4202437735","lat":-1.89668,"lon":-55.51758,"nome":"Mototáxi"},
@@ -2129,7 +2133,8 @@
 {"id":"n14374364907","lat":-1.37621,"lon":-48.28897},
 {"id":"n14374364908","lat":-1.37827,"lon":-48.2877},
 {"id":"n14431236032","lat":-6.38915,"lon":-48.55962},
-{"id":"n14431236033","lat":-6.38931,"lon":-48.55978}
+{"id":"n14431236033","lat":-6.38931,"lon":-48.55978},
+{"id":"n14465922755","lat":-6.40072,"lon":-48.55516}
 ],
 "borracharias":[
 {"id":"n2907972675","lat":-2.99036,"lon":-47.35353,"nome":"Borracharia"},
