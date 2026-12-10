@@ -422,7 +422,7 @@
 {"id":"n416657272","lat":-22.02414,"lon":-42.13444,"nome":"Manuel de Morais","municipio":"Santa Maria Madalena"},
 {"id":"n416657276","lat":-21.96746,"lon":-42.69021,"nome":"Barra de São Francisco","municipio":"Carmo"},
 {"id":"n416657451","lat":-22.33329,"lon":-41.94877,"nome":"Iriri","municipio":"Macaé"},
-{"id":"n416657454","lat":-21.94068,"lon":-41.9683,"nome":"São Pedro","municipio":"Santa Maria Madalena"},
+{"id":"n416657454","lat":-21.95601,"lon":-41.97757,"nome":"São Pedro","municipio":"Santa Maria Madalena"},
 {"id":"n416657456","lat":-21.77278,"lon":-41.9969,"nome":"Ipituna","municipio":"São Sebastião do Alto"},
 {"id":"n416657459","lat":-21.80232,"lon":-41.9501,"nome":"Laje","municipio":"São Fidélis"},
 {"id":"n416657464","lat":-22.20282,"lon":-41.67256,"nome":"Ubás","municipio":"Carapebus"},
@@ -654,6 +654,8 @@
 {"id":"n13968915624","lat":-21.52073,"lon":-41.38649,"nome":"Santos","municipio":"Cardoso Moreira"},
 {"id":"n14455378010","lat":-21.20355,"lon":-41.69887,"nome":"Bom Jardim","municipio":"Bom Jesus do Itabapoana"},
 {"id":"n14458550169","lat":-21.20051,"lon":-41.61367,"nome":"Vala","municipio":"Bom Jesus do Itabapoana"},
+{"id":"n14466780154","lat":-21.78086,"lon":-41.92337,"nome":"Boa Esperança","municipio":"São Fidélis"},
+{"id":"n14467003617","lat":-21.72058,"lon":-41.88536,"nome":"Valão dos Milagres","municipio":"São Fidélis"},
 {"id":"w911511703","lat":-22.39305,"lon":-42.17125,"nome":"Serro Frio","municipio":"Macaé"},
 {"id":"w1105804335","lat":-22.85565,"lon":-43.24696,"nome":"Vila Eldorado","municipio":"Rio de Janeiro"},
 {"id":"w1243338212","lat":-22.95623,"lon":-43.40824,"nome":"Centro de Produção de Realities","municipio":"Rio de Janeiro"},
@@ -3628,7 +3630,8 @@
 {"id":"w1559867704","lat":-22.33699,"lon":-41.7829,"nome":"Águas Maravilhosas","municipio":"Macaé"},
 {"id":"w1567473113","lat":-22.15721,"lon":-41.61838,"nome":"Loteamento Brisa Campestre","municipio":"Carapebus"},
 {"id":"w1586405592","lat":-21.98943,"lon":-41.50593,"nome":"Parque Souza Valle","municipio":"Campos dos Goytacazes"},
-{"id":"w1587639997","lat":-22.2899,"lon":-42.52793,"nome":"Cordoeira","municipio":"Nova Friburgo"}
+{"id":"w1587639997","lat":-22.2899,"lon":-42.52793,"nome":"Cordoeira","municipio":"Nova Friburgo"},
+{"id":"w1590855931","lat":-22.29236,"lon":-42.51402,"nome":"Catarcione","municipio":"Nova Friburgo"}
 ],
 "praias":[
 {"id":"n416657124","lat":-23.13698,"lon":-44.28262,"nome":"Sítio Forte","municipio":"Angra dos Reis"},
@@ -4236,6 +4239,7 @@
 {"id":"n2321385879","lat":-22.40113,"lon":-42.32124,"nome":"Toca da Onça","municipio":"Nova Friburgo"},
 {"id":"n2376705508","lat":-22.329,"lon":-42.22135,"nome":"Poço da Flor","municipio":"Macaé"},
 {"id":"n2384858418","lat":-22.95375,"lon":-43.28188,"nome":"Recanto do Tai Chi Chuan","municipio":"Rio de Janeiro"},
+{"id":"n2484026731","lat":-21.97056,"lon":-41.99821,"nome":"Pórtico de Santa Maria Madalena","municipio":"Santa Maria Madalena"},
 {"id":"n2560300023","lat":-22.47797,"lon":-42.6173,"nome":"Poço da Samambaia","municipio":"Cachoeiras de Macacu"},
 {"id":"n2588929210","lat":-22.8131,"lon":-43.19006,"nome":"SimSalabim Festas - Buffet Infantil","municipio":"Rio de Janeiro"},
 {"id":"n2608882930","lat":-22.99737,"lon":-42.01297,"nome":"Cara do Gigante","municipio":"Arraial do Cabo"},
