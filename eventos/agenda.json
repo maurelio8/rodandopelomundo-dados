@@ -1,9 +1,9 @@
 {
   "formato": 1,
-  "versao": 202611262301,
+  "versao": 202612181710,
   "fonte": "Várias fontes, conferidas pelo RPM (agenda sujeita a alterações)",
-  "gerado_em": "2026-11-26T23:01:16-03:00",
-  "total": 60,
+  "gerado_em": "2026-12-18T17:10:38-03:00",
+  "total": 59,
   "eventos": [
     {
       "id": "ev26-b8ed7cb0",
@@ -381,27 +381,6 @@
       "longitude_local": null,
       "fonte": "@foradoeixomotofest",
       "fonte_url": "https://www.instagram.com/foradoeixomotofest/",
-      "conferido_em": "2026-11-26"
-    },
-    {
-      "id": "ev26-84d199a8",
-      "nome": "Vitória Moto Fest",
-      "data_inicio": "2026-11-13",
-      "data_fim": "2026-11-15",
-      "uf": "PE",
-      "cidade": "Vitória",
-      "municipio": "Vitória de Santo Antão",
-      "codigo_ibge": "2616407",
-      "latitude": -8.12819,
-      "longitude": -35.2976,
-      "status": "CANCELADO",
-      "somente_associados": false,
-      "observacao": null,
-      "local_nome": null,
-      "latitude_local": null,
-      "longitude_local": null,
-      "fonte": "@mmvvitoriaoficial",
-      "fonte_url": "https://www.instagram.com/mmvvitoriaoficial/",
       "conferido_em": "2026-11-26"
     },
     {
